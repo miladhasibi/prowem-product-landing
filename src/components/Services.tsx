@@ -35,7 +35,8 @@ const servicePreviews = [
 
 export default function Services({ locale }: any) {
   const content = useContent(locale);
-  const [activeService, setActiveService] = useState<number | null>(2);
+  const [activeService, setActiveService] = useState(1);
+  const [isPaused, setIsPaused] = useState(false);
 
   if (!content) {
     return <div className="loading">Loading...</div>;
@@ -58,7 +59,17 @@ export default function Services({ locale }: any) {
             const previewId = `service-preview-${number}`;
 
             return (
-              <div className="service" data-active={isActive} key={number}>
+              <div
+                className="service"
+                data-active={isActive}
+                key={number}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse") setIsPaused(true);
+                }}
+                onPointerLeave={(event) => {
+                  if (event.pointerType === "mouse") setIsPaused(false);
+                }}
+              >
                 <div className="service-copy">
                   <div className="service-num" aria-hidden="true">
                     {_.padStart(String(number), 2, "0")}
@@ -90,11 +101,7 @@ export default function Services({ locale }: any) {
                     aria-label={title}
                     aria-controls={previewId}
                     aria-expanded={isActive}
-                    onClick={() =>
-                      setActiveService((active) =>
-                        active === number ? null : number,
-                      )
-                    }
+                    onClick={() => setActiveService(number)}
                   >
                     <span aria-hidden="true" />
                   </button>
@@ -124,7 +131,23 @@ export default function Services({ locale }: any) {
                       <div
                         className="service-preview-progress"
                         aria-hidden="true"
-                      />
+                      >
+                        {isActive && (
+                          <div
+                            className="service-preview-progress-fill"
+                            style={{
+                              animationPlayState: isPaused ? "paused" : "running",
+                            }}
+                            onAnimationEnd={() =>
+                              setActiveService((active) =>
+                                active === number
+                                  ? (number % servicePreviews.length) + 1
+                                  : active,
+                              )
+                            }
+                          />
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>

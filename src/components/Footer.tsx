@@ -1,15 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 import { t, useContent } from "@/lib/api";
 
-import Notice from "./Notice";
-
 export default function Footer({ locale }: any) {
   const content = useContent(locale);
-  const noticeRef = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     // ask permission so we can send goal notifications later
     if ("Notification" in window) {
@@ -46,7 +43,7 @@ export default function Footer({ locale }: any) {
             className="footer-logo"
           />
           <div>
-            <p className="footer-label">Menu</p>
+            <p className="footer-label">Info</p>
             <div className="footer-links">
               <a href="#lifecycle">Lifecycle</a>
               <a href="#services">Capabilities</a>
@@ -60,60 +57,21 @@ export default function Footer({ locale }: any) {
           <div>
             <p className="footer-label">Contact us</p>
             <div className="footer-links">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Instagram
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                YouTube
-              </a>
-              <a
-                href="https://tiktok.com"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                TikTok
-              </a>
+              <a href="tel:+19809712419">+1 980 971-24-19</a>
+              <a href="mailto:hello@logoipsum.com">hello@logoipsum.com</a>
             </div>
           </div>
           <div>
-            <p className="footer-label">Newsletter</p>
-            <div className="footer-news">
-              <input
-                type="text"
-                placeholder="Your email"
-                onPaste={(e) => e.preventDefault()}
-              />
-              <button
-                type="button"
-                className="btn-orange"
-                onClick={() => noticeRef.current?.showModal()}
-              >
-                OK
-              </button>
-              <Notice dialogRef={noticeRef} message="Subscribed!" />
+            <p className="footer-label">Find us</p>
+            <div className="footer-links">
+              <span>1901 Thornridge Cir. Shiloh, Hawaii 81063</span>
+              <span className="footer-hours">Everyday from 10 am to 8 pm</span>
             </div>
           </div>
         </div>
         <div className="footer-bottom">
-          <div className="footer-text">
-            <p>{content ? t(content, "footer.tagline") : "..."}</p>
-            <p>{content ? t(content, "footer.copyright") : "..."}</p>
-          </div>
-          <button
-            type="button"
-            className="to-top"
-            onClick={() => window.scrollTo(0, 0)}
-          >
-            ↑
-          </button>
+          <p>{content ? t(content, "footer.copyright") : "..."}</p>
+          <span>Privacy</span>
         </div>
       </div>
     </div>

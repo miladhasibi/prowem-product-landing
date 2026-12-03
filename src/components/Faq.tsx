@@ -32,12 +32,16 @@ export default function Faq({ locale }: { locale: string }) {
 
   return (
     <div className="faq" id="faq">
-      <h6 className="faq-eyebrow">{text("faq.eyebrow")}</h6>
-      <h1 className="faq-title" id="title">
-        {text("faq.title")}
-      </h1>
-      <p className="faq-intro">{text("faq.text")}</p>
-      <FaqAccordion items={items} />
+      <div className="faq-inner">
+        <div className="faq-heading">
+          <h6 className="faq-eyebrow">{text("faq.eyebrow")}</h6>
+          <h1 className="faq-title" id="title">
+            {text("faq.title")}
+          </h1>
+          <p className="faq-intro">{text("faq.text")}</p>
+        </div>
+        <FaqAccordion items={items} />
+      </div>
     </div>
   );
 }
