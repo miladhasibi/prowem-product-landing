@@ -1,6 +1,5 @@
 import "animate.css";
 
-import "./globals.css";
 import SystemLayer from "@/components/system/SystemLayer";
 
 export const viewport = {

@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import { getContent, getEvents } from "@/lib/data";
 
 import DashboardEditor from "./DashboardEditor";
@@ -24,20 +22,14 @@ export default async function Dashboard({
   }));
 
   return (
-    <div className="dashboard">
-      <Link href="/en" prefetch={false}>
-        back to site
-      </Link>
-      <div className="dashboard-title">Dashboard</div>
-      <DashboardLocale locale={locale} fallback={<DashboardEditorSkeleton />}>
-        <DashboardEditor
-          key={locale}
-          locale={locale}
-          initialTitle={content["hero.title"] ?? ""}
-          initialSubtitle={content["hero.subtitle"] ?? ""}
-          events={events}
-        />
-      </DashboardLocale>
-    </div>
+    <DashboardLocale locale={locale} fallback={<DashboardEditorSkeleton />}>
+      <DashboardEditor
+        key={locale}
+        locale={locale}
+        initialTitle={content["hero.title"] ?? ""}
+        initialSubtitle={content["hero.subtitle"] ?? ""}
+        events={events}
+      />
+    </DashboardLocale>
   );
 }

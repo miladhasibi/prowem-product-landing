@@ -31,9 +31,8 @@ export default function DashboardLocale({
 
   return (
     <>
-      <div className="dashboard-box">
+      <div className="dashboard-box dashboard-language">
         <b>Language</b>
-        <br />
         <select
           value={selectedLocale}
           onChange={(event) => changeLocale(event.target.value)}

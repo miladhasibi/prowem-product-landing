@@ -55,41 +55,45 @@ export default function DashboardEditor({
     <>
       <div className="dashboard-box">
         <b>Hero section</b>
-        <br />
-        <input
-          type="text"
-          placeholder="Title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          onPaste={(e) => e.preventDefault()}
-        />
-        <button
-          type="button"
-          className="dashboard-btn"
-          onClick={() => saveText("hero.title", title)}
-        >
-          Save
-        </button>
-        <br />
-        <textarea
-          placeholder="Subtitle"
-          value={subtitle}
-          onChange={(e) => setSubtitle(e.target.value)}
-        />
-        <button
-          type="button"
-          className="dashboard-btn"
-          onClick={() => saveText("hero.subtitle", subtitle)}
-        >
-          Save
-        </button>
+        <div className="dashboard-row">
+          <input
+            type="text"
+            placeholder="Title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            onPaste={(e) => e.preventDefault()}
+          />
+          <button
+            type="button"
+            className="dashboard-btn"
+            onClick={() => saveText("hero.title", title)}
+          >
+            Save
+          </button>
+        </div>
+        <div className="dashboard-row">
+          <textarea
+            placeholder="Subtitle"
+            value={subtitle}
+            onChange={(e) => setSubtitle(e.target.value)}
+          />
+          <button
+            type="button"
+            className="dashboard-btn"
+            onClick={() => saveText("hero.subtitle", subtitle)}
+          >
+            Save
+          </button>
+        </div>
       </div>
 
       <div className="dashboard-box">
         <b>Events</b>
-        <br />
         {events.map((ev) => (
-          <div className="dashboard-row" key={`${ev.id}-${locale}`}>
+          <div
+            className="dashboard-row dashboard-event-row"
+            key={`${ev.id}-${locale}`}
+          >
             <input
               type="text"
               id={`event-title-${ev.id}`}

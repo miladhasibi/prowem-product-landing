@@ -15,7 +15,7 @@ export default function DashboardEditorSkeleton() {
       <div className="dashboard-box">
         <b>Events</b>
         {Array.from({ length: 4 }, (_, index) => (
-          <div className="dashboard-row" key={index}>
+          <div className="dashboard-row dashboard-event-row" key={index}>
             <span className="skeleton dashboard-field-skeleton" />
             <span className="skeleton dashboard-select-skeleton" />
             <span className="skeleton dashboard-save-skeleton" />
