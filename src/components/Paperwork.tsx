@@ -2,44 +2,57 @@
 
 import Image from "next/image";
 
-import { useIsMobile } from "@/lib/useIsMobile";
-
 export default function Paperwork() {
-  const isMobile = useIsMobile();
-
   return (
     <div className="paperwork" id="lifecycle">
-      <h1 className="section-title" id="title">
-        NO MORE PAPERWORK <span className="orange">TIME FOR PROWEM</span>
+      <h1 className="paperwork-title" id="title">
+        <span>NO MORE PAPERWORK</span>
+        <span className="paperwork-title-accent">
+          <span className="paperwork-quote" aria-hidden="true">
+            «
+          </span>
+          TIME FOR PROWEM
+          <span className="paperwork-quote" aria-hidden="true">
+            »
+          </span>
+        </span>
       </h1>
-      <p className="section-sub">
+      <p className="paperwork-intro">
         From late-night Excel chaos to a fully automated matchday with one
         click.
       </p>
-      <div
-        className="paperwork-row"
-        style={{ display: isMobile ? "block" : "flex" }}
-      >
-        <div className="paperwork-item">
-          <b>WITHOUT PROWEM</b>
+      <div className="paperwork-row">
+        <div className="paperwork-item paperwork-item-before">
           <Image
             src="/images/without-prowem.png"
             alt=""
-            width={1200}
-            height={800}
+            width={1441}
+            height={961}
             loading="eager"
           />
+          <b className="paperwork-label">WITHOUT PROWEM</b>
         </div>
-        <div className="paperwork-arrow">{isMobile ? "↓" : "→"}</div>
-        <div className="paperwork-item">
-          <b className="orange">WITH PROWEM</b>
+        <svg
+          className="paperwork-arrow"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M3 12h18m-7-7 7 7-7 7" />
+        </svg>
+        <div className="paperwork-item paperwork-item-after">
           <Image
             src="/images/with-prowem.png"
             alt=""
-            width={1200}
-            height={794}
+            width={1528}
+            height={1013}
             loading="eager"
           />
+          <b className="paperwork-label">WITH PROWEM</b>
         </div>
       </div>
     </div>

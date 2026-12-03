@@ -1144,30 +1144,176 @@ button.btn-orange {
 
 /* ---------- paperwork ---------- */
 
-.paperwork-row {
-  justify-content: center;
+.paperwork {
+  --paperwork-coral: #ff6249;
+  box-sizing: border-box;
+  width: 100vw;
+  margin-inline: calc(-1 * max(0px, (100vw - 1200px) / 2));
+  padding-block: clamp(72px, 5.21vw, 100px) clamp(128px, 12.5vw, 240px);
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      #0b1218 0%,
+      rgba(11, 18, 24, 0.6) 19%,
+      transparent 46%,
+      rgba(11, 18, 24, 0.25) 69%,
+      #0b1218 100%
+    ),
+    #0b1218 url("/images/paperwork-corridor.webp") center / cover no-repeat;
+  color: #f0f0f0;
+  text-align: center;
+}
+
+.paperwork-title {
+  width: min(calc(100% - 40px), 1416px);
+  margin: 0 auto;
+  font-family: "Barlow Condensed", "Bebas Neue", Arial, sans-serif;
+  font-size: clamp(44px, 4.167vw, 80px);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.075;
+}
+
+.paperwork-title > span {
+  display: block;
+  transform: scaleX(1.09);
+}
+
+.paperwork-title .paperwork-title-accent {
+  display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 0.24em;
+  color: var(--paperwork-coral);
+}
+
+.paperwork-quote {
+  font-size: 0.53em;
+}
+
+.paperwork-intro {
+  width: min(calc(100% - 40px), 650px);
+  margin: clamp(18px, 1.46vw, 28px) auto 0;
+  color: #c8c8c9;
+  font:
+    500 clamp(14px, 0.89vw, 17px) / 1.5 "Prowem Header Inter",
+    Arial,
+    sans-serif;
+}
+
+.paperwork-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(56px, 4.79vw, 92px) minmax(0, 1fr);
+  align-items: center;
+  width: min(73.75%, 1416px);
+  margin: clamp(32px, 2.71vw, 52px) auto 0;
 }
 
 .paperwork-item {
-  width: 520px;
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border: 2px solid #596066;
+  border-radius: clamp(15px, 1.04vw, 20px);
+  background: #11181f;
 }
 
-.paperwork-item b {
-  display: block;
-  font-size: 12px;
-  margin-bottom: 6px;
+.paperwork-item-after {
+  border-color: #674137;
+  box-shadow: 0 0 18px rgba(255, 98, 73, 0.15);
 }
 
 .paperwork-item img {
-  width: 520px;
-  height: 300px;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.paperwork-label {
+  position: absolute;
+  top: clamp(9px, 0.83vw, 16px);
+  inset-inline-start: clamp(12px, 1.25vw, 24px);
+  display: inline-flex;
+  align-items: center;
+  min-height: clamp(26px, 2.29vw, 44px);
+  padding: 0 clamp(17px, 1.25vw, 24px);
+  border: 1px solid #626b71;
+  border-radius: clamp(5px, 0.47vw, 9px);
+  background: rgba(15, 20, 25, 0.9);
+  color: #fff;
+  font-family: "Bebas Neue", Arial, sans-serif;
+  font-size: clamp(18px, 1.56vw, 30px);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.paperwork-item-after .paperwork-label {
+  border-color: var(--paperwork-coral);
+  background: var(--paperwork-coral);
+  box-shadow: 0 0 12px rgba(255, 98, 73, 0.55);
+}
+
+@media (min-width: 768px) {
+  .paperwork-item-before .paperwork-label {
+    padding-inline: clamp(20px, 2.1vw, 40px);
+  }
+
+  .paperwork-item-after .paperwork-label {
+    inset-inline-start: clamp(20px, 2.4vw, 46px);
+  }
 }
 
 .paperwork-arrow {
-  font-size: 40px;
-  color: #ff6600;
-  margin: 0 20px;
+  justify-self: center;
+  width: clamp(40px, 3.125vw, 60px);
+  color: #ffe3d8;
+  filter: drop-shadow(0 0 4px #ff6249) drop-shadow(0 0 8px #ff6249);
+}
+
+@media (max-width: 767px) {
+  .paperwork {
+    width: 100%;
+    margin-inline: 0;
+    padding-block: 12px 26px;
+    background: #0b1218;
+  }
+
+  .paperwork-title {
+    font-family: "Bebas Neue", Arial, sans-serif;
+    font-size: clamp(30px, 11.8vw, 48px);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.16;
+  }
+
+  .paperwork-title > span {
+    transform: none;
+  }
+
+  .paperwork-quote {
+    display: none;
+  }
+
+  .paperwork-intro {
+    max-width: 330px;
+    margin-top: 14px;
+    font-size: 15px;
+  }
+
+  .paperwork-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    width: calc(100% - 40px);
+    margin-top: 28px;
+  }
+
+  .paperwork-arrow {
+    width: 48px;
+    transform: rotate(90deg);
+  }
 }
 
 /* ---------- events ---------- */
@@ -1858,19 +2004,6 @@ button.btn-orange {
 
   .section-sub {
     width: 320px;
-  }
-
-  .paperwork-item {
-    width: 100%;
-  }
-
-  .paperwork-item img {
-    width: 100%;
-    height: 180px;
-  }
-
-  .paperwork-arrow {
-    text-align: center;
   }
 
   .organized-card {
