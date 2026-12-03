@@ -1,14 +1,5 @@
-"use client";
-
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { redirect } from "next/navigation";
 
 export default function Index() {
-  const router = useRouter();
-
-  useEffect(() => {
-    router.push("/en");
-  }, [router]);
-
-  return <div className="loading">Redirecting...</div>;
+  redirect("/en");
 }

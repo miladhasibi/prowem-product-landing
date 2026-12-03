@@ -1,20 +1,11 @@
-"use client";
+import type { Content } from "@/lib/data";
 
-import { useRef } from "react";
+import { t } from "@/lib/data";
 
-import { t, useContent } from "@/lib/api";
-
-import Notice from "./Notice";
+import NoticeButton from "./NoticeButton";
 import ArrowLink from "./ui/ArrowLink";
 
-export default function Organized({ locale }: any) {
-  const content = useContent(locale);
-  const noticeRef = useRef<HTMLDialogElement>(null);
-
-  if (!content) {
-    return <div className="loading">Loading...</div>;
-  }
-
+export default function Organized({ content }: { content: Content }) {
   return (
     <div className="organized">
       <h1 className="organized-title" id="title">
@@ -71,17 +62,15 @@ export default function Organized({ locale }: any) {
           </div>
         </div>
       </div>
-      <button
-        type="button"
+      <NoticeButton
         className="btn-orange organized-quote"
-        onClick={() => noticeRef.current?.showModal()}
+        message="Thank you! We will contact you."
       >
         {t(content, "organized.cta")}{" "}
         <span aria-hidden="true">
           <ArrowLink />
         </span>
-      </button>
-      <Notice dialogRef={noticeRef} message="Thank you! We will contact you." />
+      </NoticeButton>
     </div>
   );
 }

@@ -1,14 +1,8 @@
-"use client";
+import type { Content } from "@/lib/data";
 
-import { t, useContent } from "@/lib/api";
+import { t } from "@/lib/data";
 
-export default function Stats({ locale }: any) {
-  const content = useContent(locale);
-
-  if (!content) {
-    return <div className="loading">Loading...</div>;
-  }
-
+export default function Stats({ content }: { content: Content }) {
   return (
     <div className="stats">
       {[1, 2, 3, 4].map((n) => (
@@ -18,7 +12,7 @@ export default function Stats({ locale }: any) {
           </div>
           <div className="stat-label">
             {t(content, `stats.${n}.label`).replace(
-              / (Sports Ecosystem|During Beta)$/,
+              / (During Beta|Sports Ecosystem)$/,
               "\n$1",
             )}
           </div>

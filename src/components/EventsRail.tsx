@@ -1,7 +1,9 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import useEmblaCarousel from "embla-carousel-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 
 export default function EventsRail({
   kind,
@@ -9,7 +11,7 @@ export default function EventsRail({
   startIndex = 0,
   children,
 }: {
-  kind: "filters" | "cards";
+  kind: "cards" | "filters";
   direction: "ltr" | "rtl";
   startIndex?: number;
   children: ReactNode;
@@ -31,6 +33,7 @@ export default function EventsRail({
 
     updateOverflow();
     carousel.on("reInit", updateOverflow);
+
     return () => {
       carousel.off("reInit", updateOverflow);
     };
@@ -40,8 +43,7 @@ export default function EventsRail({
     <div
       className={`events-rail events-rail-${kind}`}
       ref={viewportRef}
-      role="group"
-      aria-labelledby="events-title"
+      aria-describedby="events-title"
       tabIndex={scrollable ? 0 : undefined}
       data-scrollable={scrollable}
       onKeyDown={(event) => {
@@ -57,7 +59,11 @@ export default function EventsRail({
         }
       }}
     >
-      <div className={kind === "cards" ? "event-list" : "events-tabs"}>
+      <div
+        className={kind === "cards" ? "event-list" : "events-tabs"}
+        role="group"
+        aria-labelledby="events-title"
+      >
         {children}
       </div>
     </div>

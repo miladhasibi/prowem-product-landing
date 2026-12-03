@@ -1,33 +1,20 @@
-"use client";
-
 import moment from "moment";
 import Image from "next/image";
-import { useRef } from "react";
 
-import Notice from "./Notice";
+import type { EventData } from "@/lib/data";
+
+import NoticeButton from "./NoticeButton";
 import ArrowLink from "./ui/ArrowLink";
-
-export interface EventCardEvent {
-  id: number;
-  image: string;
-  status: string;
-  title: string;
-  description: string;
-  teams: number;
-  location: string;
-  start_date: string;
-}
 
 export default function EventCard({
   event,
   statusText,
   moreText,
 }: {
-  event: EventCardEvent;
+  event: EventData;
   statusText: string;
   moreText: string;
 }) {
-  const noticeRef = useRef<HTMLDialogElement>(null);
   return (
     <div className="event-card">
       <div className="event-media">
@@ -70,17 +57,12 @@ export default function EventCard({
             {moment(event.start_date).format("MM/DD/YYYY")}
           </span>
         </div>
-        <button
-          type="button"
-          className="event-more"
-          onClick={() => noticeRef.current?.showModal()}
-        >
+        <NoticeButton className="event-more" message="Coming soon">
           {moreText}{" "}
           <span aria-hidden="true">
             <ArrowLink />
           </span>
-        </button>
-        <Notice dialogRef={noticeRef} message="Coming soon" />
+        </NoticeButton>
       </div>
     </div>
   );

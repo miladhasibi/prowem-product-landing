@@ -1,17 +1,8 @@
-"use client";
+import type { Content } from "@/lib/data";
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { t } from "@/lib/data";
 
-import { t, useContent } from "@/lib/api";
-
-const slides = [
-  "/images/hero-clubhouse.webp",
-  "/images/hero-broadcast.webp",
-  "/images/hero-stadium.webp",
-  "/images/hero-trophy.webp",
-];
-const slideInterval = 6000;
+import HeroCarousel from "./HeroCarousel";
 
 const featureIcons = [
   <path
@@ -32,130 +23,57 @@ const featureIcons = [
   />,
 ];
 
-export default function Hero({ locale }: { locale: string }) {
-  const content = useContent(locale);
-  const [slide, setSlide] = useState(0);
-  const heroRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    if (!hero) return;
-
-    const syncHeader = () => {
-      hero.toggleAttribute("data-at-top", window.scrollY < 12);
-    };
-
-    syncHeader();
-    window.addEventListener("scroll", syncHeader, { passive: true });
-    return () => window.removeEventListener("scroll", syncHeader);
-  }, []);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setSlide((slide + 1) % slides.length);
-    }, slideInterval);
-
-    return () => window.clearTimeout(timer);
-  }, [slide]);
-
-  function changeSlide(direction: number) {
-    setSlide((index) => (index + direction + slides.length) % slides.length);
-  }
-
+export default function Hero({ content }: { content: Content }) {
   return (
-    <div className="hero" ref={heroRef} data-at-top="" data-slide={slide}>
-      <div className="hero-picture">
-        {slides.map((src, index) => (
-          <picture key={src} data-active={index === slide}>
-            {index === 0 && (
-              <source
-                media="(max-width: 767px)"
-                srcSet="/images/hero-clubhouse-mobile.webp"
-              />
-            )}
-            <Image src={src} alt="" width={1672} height={941} loading="eager" />
-          </picture>
-        ))}
-      </div>
-
-      <div className="hero-inner">
-        {content ? (
-          <div className="hero-copy">
-            <div
-              className="hero-title"
-              id="title"
-              dangerouslySetInnerHTML={{ __html: t(content, "hero.title") }}
-            />
-            <p className="hero-sub hero-sub-desktop">
-              {t(content, "hero.subtitle")}
-            </p>
-            <p className="hero-sub hero-sub-mobile">
-              {t(content, "hero.tagline")}
-            </p>
-            <div className="hero-features">
-              {featureIcons.map((icon, index) => (
-                <div className="hero-feature" key={icon.key}>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    {icon}
-                  </svg>
-                  <span>{t(content, `hero.feature.${index + 1}`)}</span>
-                </div>
-              ))}
+    <HeroCarousel>
+      <div className="hero-copy">
+        <div
+          className="hero-title"
+          id="title"
+          dangerouslySetInnerHTML={{ __html: t(content, "hero.title") }}
+        />
+        <p className="hero-sub hero-sub-desktop">
+          {t(content, "hero.subtitle")}
+        </p>
+        <p className="hero-sub hero-sub-mobile">{t(content, "hero.tagline")}</p>
+        <div className="hero-features">
+          {featureIcons.map((icon, index) => (
+            <div className="hero-feature" key={icon.key}>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {icon}
+              </svg>
+              <span>{t(content, `hero.feature.${index + 1}`)}</span>
             </div>
-            <div className="hero-buttons">
-              <a className="hero-primary" href="#events">
-                {t(content, "hero.cta_primary")}
-                <svg
-                  className="inline-arrow"
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M4 12h15m-7-7 7 7-7 7" />
-                </svg>
-              </a>
-              <a className="hero-secondary" href="#get-started">
-                {t(content, "hero.cta_secondary")}
-              </a>
-            </div>
-          </div>
-        ) : (
-          <div className="loading">Loading...</div>
-        )}
+          ))}
+        </div>
+        <div className="hero-buttons">
+          <a className="hero-primary" href="#events">
+            {t(content, "hero.cta_primary")}
+            <svg
+              className="inline-arrow"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 12h15m-7-7 7 7-7 7" />
+            </svg>
+          </a>
+          <a className="hero-secondary" href="#get-started">
+            {t(content, "hero.cta_secondary")}
+          </a>
+        </div>
       </div>
-
-      <div className="hero-slides">
-        <button
-          type="button"
-          onClick={() => changeSlide(-1)}
-          aria-label="Previous slide"
-        >
-          <span aria-hidden="true" />
-        </button>
-        <span className="hero-slide-count" dir="ltr" aria-live="polite">
-          <span>{String(slide + 1).padStart(2, "0")}</span>
-          {" /"}
-          {String(slides.length).padStart(2, "0")}
-        </span>
-        <button
-          type="button"
-          onClick={() => changeSlide(1)}
-          aria-label="Next slide"
-        >
-          <span aria-hidden="true" />
-        </button>
-      </div>
-    </div>
+    </HeroCarousel>
   );
 }

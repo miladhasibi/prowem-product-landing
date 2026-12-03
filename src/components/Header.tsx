@@ -1,28 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { openDb } from "@/lib/db";
+import type { Content } from "@/lib/data";
 
 import HeaderMenu from "./HeaderMenu";
 
 export default function Header({
   locale,
   menu,
+  content,
 }: {
   locale: string;
   menu?: string | string[];
+  content: Content;
 }) {
-  const db = openDb();
-  const row: any = db
-    .prepare(
-      `SELECT value FROM translations WHERE key = 'nav.cta' AND locale = '${
-        locale
-      }'`,
-    )
-    .get();
-  db.close();
-
-  const cta = row ? row.value : "nav.cta";
+  const cta = content["nav.cta"] ?? "nav.cta";
   const ctaLabel =
     locale === "en" && cta === "Get Started" ? "Get started" : cta;
 

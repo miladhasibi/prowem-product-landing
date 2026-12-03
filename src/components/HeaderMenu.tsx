@@ -35,7 +35,12 @@ export default function HeaderMenu({
   }
 
   return (
-    <div className="header-menu" data-open={isOpen} onKeyDown={closeOnEscape}>
+    <div
+      className="header-menu"
+      data-open={isOpen}
+      onClick={closeOnNavigation}
+      onKeyDown={closeOnEscape}
+    >
       <button
         ref={toggleRef}
         type="button"
@@ -48,11 +53,7 @@ export default function HeaderMenu({
         <span aria-hidden="true" />
       </button>
       <div className="header-backdrop" aria-hidden="true" onClick={closeMenu} />
-      <div
-        id="header-panel"
-        className="header-panel"
-        onClick={closeOnNavigation}
-      >
+      <div id="header-panel" className="header-panel">
         <button
           type="button"
           className="header-close"

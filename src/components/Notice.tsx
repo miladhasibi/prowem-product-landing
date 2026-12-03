@@ -12,10 +12,17 @@ export default function Notice({
   onClose?: () => void;
 }) {
   return (
-    <dialog ref={dialogRef} aria-label={message} onClose={onClose}>
-      <div>{message}</div>
-      <form method="dialog">
-        <button type="submit">OK</button>
+    <dialog
+      className="notice"
+      ref={dialogRef}
+      aria-label={message}
+      onClose={onClose}
+    >
+      <div className="notice-message">{message}</div>
+      <form className="notice-actions" method="dialog">
+        <button className="notice-confirm" type="submit">
+          OK
+        </button>
       </form>
     </dialog>
   );

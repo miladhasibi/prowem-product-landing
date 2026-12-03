@@ -1,10 +1,11 @@
-"use client";
-
 import _ from "lodash";
 import Image from "next/image";
-import { useState } from "react";
 
-import { t, useContent } from "@/lib/api";
+import type { Content } from "@/lib/data";
+
+import { t } from "@/lib/data";
+
+import ServicesList from "./ServicesList";
 
 const servicePreviews = [
   {
@@ -33,14 +34,50 @@ const servicePreviews = [
   },
 ];
 
-export default function Services({ locale }: any) {
-  const content = useContent(locale);
-  const [activeService, setActiveService] = useState(1);
-  const [isPaused, setIsPaused] = useState(false);
+export default function Services({ content }: { content: Content }) {
+  const items = _.map(servicePreviews, (preview, index) => {
+    const number = index + 1;
+    const title = t(content, `services.${number}.title`);
 
-  if (!content) {
-    return <div className="loading">Loading...</div>;
-  }
+    return {
+      label: _.padStart(String(number), 2, "0"),
+      title,
+      description: t(content, `services.${number}.text`),
+      heading: (
+        <div className="service-heading">
+          <span className="service-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d={preview.icon} />
+            </svg>
+          </span>
+          <h2>{title}</h2>
+        </div>
+      ),
+      preview: (
+        <picture>
+          {number === 2 && (
+            <source
+              media="(max-width: 1099px)"
+              srcSet="/images/hero-broadcast.webp"
+            />
+          )}
+          <Image
+            src={preview.image}
+            alt=""
+            width={preview.width}
+            height={preview.height}
+            loading="eager"
+          />
+        </picture>
+      ),
+    };
+  });
 
   return (
     <div className="services" id="services">
@@ -50,113 +87,7 @@ export default function Services({ locale }: any) {
           <span>{t(content, "services.title2")}</span>
         </h4>
         <p className="services-intro">{t(content, "services.subtitle")}</p>
-        <div className="services-list">
-          {_.map(servicePreviews, (preview, index) => {
-            const number = index + 1;
-            const title = t(content, `services.${number}.title`);
-            const isActive = activeService === number;
-            const isLive = number === 2;
-            const previewId = `service-preview-${number}`;
-
-            return (
-              <div
-                className="service"
-                data-active={isActive}
-                key={number}
-                onPointerEnter={(event) => {
-                  if (event.pointerType === "mouse") setIsPaused(true);
-                }}
-                onPointerLeave={(event) => {
-                  if (event.pointerType === "mouse") setIsPaused(false);
-                }}
-              >
-                <div className="service-copy">
-                  <div className="service-num" aria-hidden="true">
-                    {_.padStart(String(number), 2, "0")}
-                  </div>
-                  <div className="service-heading">
-                    <span className="service-icon" aria-hidden="true">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d={preview.icon} />
-                      </svg>
-                    </span>
-                    <h2>{title}</h2>
-                  </div>
-                  <div className="service-description-panel">
-                    <div className="service-panel-clip">
-                      <p className="service-description">
-                        {t(content, `services.${number}.text`)}
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    className="service-toggle"
-                    type="button"
-                    aria-label={title}
-                    aria-controls={previewId}
-                    aria-expanded={isActive}
-                    onClick={() => setActiveService(number)}
-                  >
-                    <span aria-hidden="true" />
-                  </button>
-                </div>
-                <div
-                  className="service-preview-panel"
-                  id={previewId}
-                  aria-hidden={!isActive}
-                >
-                  <div className="service-panel-clip">
-                    <div className="service-preview">
-                      <picture>
-                        {isLive && (
-                          <source
-                            media="(max-width: 1099px)"
-                            srcSet="/images/hero-broadcast.webp"
-                          />
-                        )}
-                        <Image
-                          src={preview.image}
-                          alt=""
-                          width={preview.width}
-                          height={preview.height}
-                          loading="eager"
-                        />
-                      </picture>
-                      <div
-                        className="service-preview-progress"
-                        aria-hidden="true"
-                      >
-                        {isActive && (
-                          <div
-                            className="service-preview-progress-fill"
-                            style={{
-                              animationPlayState: isPaused
-                                ? "paused"
-                                : "running",
-                            }}
-                            onAnimationEnd={() =>
-                              setActiveService((active) =>
-                                active === number
-                                  ? (number % servicePreviews.length) + 1
-                                  : active,
-                              )
-                            }
-                          />
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <ServicesList items={items} />
       </div>
     </div>
   );

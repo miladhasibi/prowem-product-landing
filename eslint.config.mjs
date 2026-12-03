@@ -2,6 +2,7 @@ import { defineConfig } from "@fullstacksjs/eslint-config";
 
 export default defineConfig(
   {
+    ignores: [".agents"],
     typescript: {
       tsconfigRootDir: import.meta.dirname,
     },

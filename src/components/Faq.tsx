@@ -1,44 +1,25 @@
-import { openDb } from "@/lib/db";
+import type { Content } from "@/lib/data";
+
+import { t } from "@/lib/data";
 
 import FaqAccordion from "./FaqAccordion";
 
-export default function Faq({ locale }: { locale: string }) {
-  const db = openDb();
-  const rows = db
-    .prepare<[], { key: string; value: string }>(
-      `SELECT key, value FROM translations WHERE locale = '${
-        locale
-      }' AND key LIKE 'faq.%'`,
-    )
-    .all();
-  db.close();
-
-  const txt: Partial<Record<string, string>> = {};
-
-  for (const { key, value } of rows) {
-    txt[key] = value;
-  }
-
-  function text(key: string) {
-    const value = txt[key];
-    return value === "" ? key : (value ?? key);
-  }
-
+export default function Faq({ content }: { content: Content }) {
   const items = [1, 2, 3].map((number) => ({
     number,
-    question: text(`faq.${number}.q`),
-    answer: text(`faq.${number}.a`),
+    question: t(content, `faq.${number}.q`),
+    answer: t(content, `faq.${number}.a`),
   }));
 
   return (
     <div className="faq" id="faq">
       <div className="faq-inner">
         <div className="faq-heading">
-          <h6 className="faq-eyebrow">{text("faq.eyebrow")}</h6>
+          <h6 className="faq-eyebrow">{t(content, "faq.eyebrow")}</h6>
           <h1 className="faq-title" id="title">
-            {text("faq.title")}
+            {t(content, "faq.title")}
           </h1>
-          <p className="faq-intro">{text("faq.text")}</p>
+          <p className="faq-intro">{t(content, "faq.text")}</p>
         </div>
         <FaqAccordion items={items} />
       </div>

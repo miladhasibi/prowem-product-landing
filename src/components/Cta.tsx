@@ -1,21 +1,10 @@
-"use client";
+import Link from "next/link";
 
-import { useRouter } from "next/navigation";
+import type { Content } from "@/lib/data";
 
-import { t, useContent } from "@/lib/api";
+import { t } from "@/lib/data";
 
-export default function Cta({ locale }: any) {
-  const content = useContent(locale);
-  const router = useRouter();
-
-  if (!content) {
-    return (
-      <div className="loading" id="get-started">
-        Loading...
-      </div>
-    );
-  }
-
+export default function Cta({ content }: { content: Content }) {
   const title = t(content, "cta.title");
   const titleLead = "Build, stream";
 
@@ -35,13 +24,13 @@ export default function Cta({ locale }: any) {
         )}
       </h1>
       <p className="cta-text">{t(content, "cta.text")}</p>
-      <button
-        type="button"
+      <Link
+        href="/dashboard"
+        prefetch={false}
         className="btn-orange cta-button"
-        onClick={() => router.push("/dashboard")}
       >
         {t(content, "cta.button")}
-      </button>
+      </Link>
     </div>
   );
 }

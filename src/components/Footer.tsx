@@ -1,37 +1,15 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect } from "react";
 
-import { t, useContent } from "@/lib/api";
+import type { Content } from "@/lib/data";
 
-export default function Footer({ locale }: any) {
-  const content = useContent(locale);
-  useEffect(() => {
-    // ask permission so we can send goal notifications later
-    if ("Notification" in window) {
-      Notification.requestPermission().catch((error: unknown) => {
-        console.error(error);
-      });
-    }
-    // get the location of the user to show the nearest events (todo)
-    if ("geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition((pos) => {
-        console.log("user location", pos);
-      });
-    }
+import { t } from "@/lib/data";
 
-    // remember the scroll position when the user leaves
-    function rememberScroll() {
-      localStorage.setItem("scroll", String(window.scrollY));
-    }
+import FooterEffects from "./FooterEffects";
 
-    window.addEventListener("unload", rememberScroll);
-    return () => window.removeEventListener("unload", rememberScroll);
-  }, []);
-
+export default function Footer({ content }: { content: Content }) {
   return (
     <div className="footer">
+      <FooterEffects />
       <div className="footer-inner">
         <div className="footer-top">
           <Image
@@ -76,7 +54,7 @@ export default function Footer({ locale }: any) {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>{content ? t(content, "footer.copyright") : "..."}</p>
+          <p>{t(content, "footer.copyright")}</p>
           <span>Privacy</span>
         </div>
       </div>
