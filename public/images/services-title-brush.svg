@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" fill="none">
+  <defs>
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2" fill="#394047"/>
+    </pattern>
+    <radialGradient id="halftone-fade">
+      <stop offset=".18" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset=".63" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="halftone-mask">
+      <rect x="228" y="12" width="560" height="248" fill="url(#halftone-fade)"/>
+    </mask>
+  </defs>
+
+  <rect x="228" y="12" width="560" height="248" fill="url(#halftone)" mask="url(#halftone-mask)" transform="translate(0 14)"/>
+
+  <g fill="#1f252b">
+    <path d="M37 50c6-3 15 9 23 14 2 0 5-2 2-5l-7-8c8-1 13-7 21-12l7-1-2-5 10 2-4-7 15 5-2-5 13 5 4-2 13 6 6-1 7 6 9-5 18 2 10 6 12 1-3 5 15 3 2-3 17 6 14-1 5 5 10-1 6 7 12 2-2 6 11 2-3 7 4 5-9 5 5 4-10 4 8 5-14 3 2 5-15 2-3 5-18-1-6 7-14-2-8 4-12-2-12 5-19-2-7 5-17-1-10 5-22 2-12-3-7 4-14-3-2-5-17 1 5-5-12-3v-6l-7-2 2-10-4-4 5-5-8-7 4-5c-10-8-23-20-25-30Z" transform="translate(0 26)"/>
+    <path d="M773 90l9-8-1-6 9-2-4-5 9-2 1-7 11 1 4-6 18 1 2-6 13 3 5-9 17 5 9-7 12 4 10-5 9 4 14-3 4 6 13-3c7 0 13 3 9 7l-4 5 9 2-2 4 10 4-5 3 12 4 4 4 12 4-1 5-13-3-2 4 7 2-1 5-10 2 3 4-7 5 4 6-11 5-2 6-10 1-4 6-16 1-9 7-9-2-16 4-6-4-16 1-9-4-11 1-13-4-2-6-10 2-4-6-8 2-8-4 2-4-9-3 4-5-7-3 4-6-6-4 7-5-6-5 5-5-5-4Z" transform="translate(0 23)"/>
+    <path d="M1 168c28-12 49-20 71-25l-8 7c-23 5-40 12-55 18L1 172Zm5 45c33-23 55-32 84-47-10 8-20 12-37 23L6 216Zm55-24c18-14 31-22 51-33-10 10-19 12-27 21Zm65 38c10-15 19-33 32-49l-6 13-20 37Z" transform="translate(0 19)" opacity=".8"/>
+    <path d="M60 38c22 9 33 16 49 29l-9-3-13-11-18-9Zm17-14 15 9 6 6-13-8Zm782 61c33-20 59-42 80-63-8 13-19 24-33 35l-35 28Z" opacity=".58"/>
+    <path d="M933 9c-10 17-28 33-46 48l-8-1c19-13 37-30 47-44ZM907 12c-9 13-22 24-37 37l-7 1c15-13 25-24 34-31Zm-5 150 20 9-10-2-8-4-8-5Zm40-4 34 8-9 1-26-8Zm-145 31 8-11-2 10-5 6Z" opacity=".75"/>
+    <path d="m51 37 15 4 4 3-12-3Zm37 110 17-3-5 4-10 1Zm190-38 8-2 4 2-6 3Zm489-42 6-3 6 2-10 3Zm214 62 8 2-6 2-8-1Zm-805 66 8-7-3 6-7 6Z" opacity=".62"/>
+    <circle cx="806" cy="218" r="3" opacity=".72"/>
+    <circle cx="829" cy="206" r="2" opacity=".52"/>
+    <circle cx="107" cy="201" r="1.7" opacity=".61"/>
+  </g>
+</svg>
