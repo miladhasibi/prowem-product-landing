@@ -1,9 +1,15 @@
 import { openDb } from "@/lib/db";
 
-export default async function Faq({ locale, open }: any) {
+export default function Faq({
+  locale,
+  open,
+}: {
+  locale: string;
+  open?: string | string[];
+}) {
   const db = openDb();
-  const rows: any = db
-    .prepare(
+  const rows = db
+    .prepare<[], { key: string; value: string }>(
       `SELECT key, value FROM translations WHERE locale = '${
         locale
       }' AND key LIKE 'faq.%'`,
@@ -11,36 +17,44 @@ export default async function Faq({ locale, open }: any) {
     .all();
   db.close();
 
-  const txt: any = {};
+  const txt: Partial<Record<string, string>> = {};
 
-  for (let i = 0; i < rows.length; i++) {
-    txt[rows[i].key] = rows[i].value;
+  for (const { key, value } of rows) {
+    txt[key] = value;
   }
+
+  function text(key: string) {
+    const value = txt[key];
+    return value === "" ? key : (value ?? key);
+  }
+
+  const openQuestion = Number(open);
 
   return (
     <div className="faq" id="faq">
-      <h6 className="faq-eyebrow">{txt["faq.eyebrow"] || "faq.eyebrow"}</h6>
+      <h6 className="faq-eyebrow">{text("faq.eyebrow")}</h6>
       <h1 className="section-title" id="title">
-        {txt["faq.title"] || "faq.title"}
+        {text("faq.title")}
       </h1>
-      <p className="section-sub">{txt["faq.text"] || "faq.text"}</p>
+      <p className="section-sub">{text("faq.text")}</p>
       <div className="faq-list">
-        {[1, 2, 3].map((n) => (
-          <div className="faq-item" key={n}>
-            <a
-              href={open == n ? "?#faq" : `?faq=${n}#faq`}
-              className="faq-q"
-              aria-expanded={open == n ? "yes" : ("no" as any)}
-            >
-              <span className="orange">0{n}</span>{" "}
-              {txt[`faq.${n}.q`] || `faq.${n}.q`}
-              <span className="faq-sign">{open == n ? "−" : "+"}</span>
-            </a>
-            {open == n && (
-              <div className="faq-a">{txt[`faq.${n}.a`] || `faq.${n}.a`}</div>
-            )}
-          </div>
-        ))}
+        {[1, 2, 3].map((n) => {
+          const isOpen = openQuestion === n;
+
+          return (
+            <div className="faq-item" key={n}>
+              <a
+                href={isOpen ? "?#faq" : `?faq=${n}#faq`}
+                className="faq-q"
+                aria-expanded={isOpen}
+              >
+                <span className="orange">0{n}</span> {text(`faq.${n}.q`)}
+                <span className="faq-sign">{isOpen ? "−" : "+"}</span>
+              </a>
+              {isOpen && <div className="faq-a">{text(`faq.${n}.a`)}</div>}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

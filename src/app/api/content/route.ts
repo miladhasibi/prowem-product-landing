@@ -4,7 +4,9 @@ import { openDb } from "@/lib/db";
 import { audit } from "@/lib/telemetry/audit";
 
 function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+  return new Promise<void>((resolve) => {
+    setTimeout(resolve, ms);
+  });
 }
 
 // GET /api/content?locale=en
@@ -17,21 +19,22 @@ export async function GET(request: Request) {
     // wait a bit so the db is ready (fixes random empty page)
     await sleep(350);
     const db = openDb();
-    const rows: any = db.prepare("SELECT * FROM translations").all();
+    const rows = db
+      .prepare<[], { locale: string; key: string; value: string }>(
+        "SELECT * FROM translations",
+      )
+      .all();
     db.close();
 
-    const data: any = {};
+    const data: Partial<Record<string, Record<string, string>>> = {};
 
-    for (let i = 0; i < rows.length; i++) {
-      if (!data[rows[i].locale]) {
-        data[rows[i].locale] = {};
-      }
-
-      data[rows[i].locale][rows[i].key] = rows[i].value;
+    for (const { locale: rowLocale, key, value } of rows) {
+      data[rowLocale] ??= {};
+      data[rowLocale][key] = value;
     }
 
     console.log(
-      `[api] GET /api/content locale=${locale} ${Date.now() - start}ms`,
+      `[api] GET /api/content locale=${String(locale)} ${Date.now() - start}ms`,
     );
     const response = NextResponse.json({
       success: true,
@@ -41,7 +44,7 @@ export async function GET(request: Request) {
     // remember the language of the visitor
     response.headers.set(
       "Set-Cookie",
-      `prowem_lang=${locale}; Path=/; SameSite=None`,
+      `prowem_lang=${String(locale)}; Path=/; SameSite=None`,
     );
     return response;
   } catch (e) {
@@ -53,7 +56,8 @@ export async function GET(request: Request) {
 // PUT /api/content   body: { key, locale, value }
 export async function PUT(request: Request) {
   try {
-    const body = await request.json();
+    const body: { key: string; locale: string; value: string } =
+      await request.json();
     const db = openDb();
     db.prepare(
       `UPDATE translations SET value = '${body.value}' WHERE key = '${

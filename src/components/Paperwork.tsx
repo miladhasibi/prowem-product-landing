@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useIsMobile } from "@/lib/useIsMobile";
 
 export default function Paperwork() {
@@ -20,12 +22,24 @@ export default function Paperwork() {
       >
         <div className="paperwork-item">
           <b>WITHOUT PROWEM</b>
-          <img src="/images/without-prowem.png" />
+          <Image
+            src="/images/without-prowem.png"
+            alt=""
+            width={1200}
+            height={800}
+            loading="eager"
+          />
         </div>
         <div className="paperwork-arrow">{isMobile ? "↓" : "→"}</div>
         <div className="paperwork-item">
           <b className="orange">WITH PROWEM</b>
-          <img src="/images/with-prowem.png" />
+          <Image
+            src="/images/with-prowem.png"
+            alt=""
+            width={1200}
+            height={794}
+            loading="eager"
+          />
         </div>
       </div>
     </div>

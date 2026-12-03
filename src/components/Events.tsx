@@ -1,15 +1,24 @@
 import { openDb } from "@/lib/db";
 
+import type { EventCardEvent } from "./EventCard";
+
 import EventCard from "./EventCard";
 
-const API =
-  process.env.NEXT_PUBLIC_API_URL ||
-  `http://localhost:${process.env.PORT || 3000}`;
+const port = process.env.PORT;
+const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+const localApi = `http://localhost:${port === "" ? 3000 : (port ?? 3000)}`;
+const API = apiUrl === "" ? localApi : (apiUrl ?? localApi);
 
-export default async function Events({ locale, status }: any) {
+export default async function Events({
+  locale,
+  status,
+}: {
+  locale: string;
+  status?: string | string[];
+}) {
   const db = openDb();
-  const rows: any = db
-    .prepare(
+  const rows = db
+    .prepare<[], { key: string; value: string }>(
       `SELECT key, value FROM translations WHERE locale = '${
         locale
       }' AND key LIKE 'events.%'`,
@@ -17,15 +26,20 @@ export default async function Events({ locale, status }: any) {
     .all();
   db.close();
 
-  const txt: any = {};
+  const txt: Partial<Record<string, string>> = {};
 
-  for (let i = 0; i < rows.length; i++) {
-    txt[rows[i].key] = rows[i].value;
+  for (const { key, value } of rows) {
+    txt[key] = value;
   }
 
-  const current = status || "all";
+  function text(key: string) {
+    const value = txt[key];
+    return value === "" ? key : (value ?? key);
+  }
 
-  let events: any = [];
+  const requestedStatus = String(status ?? "");
+  const current = requestedStatus === "" ? "all" : requestedStatus;
+  let events: EventCardEvent[] = [];
 
   try {
     // cache for 1 hour for better performance
@@ -44,50 +58,29 @@ export default async function Events({ locale, status }: any) {
   return (
     <div className="events" id="events">
       <h5 className="section-title" id="title">
-        {txt["events.title1"] || "events.title1"}{" "}
-        <span className="orange">
-          {txt["events.title2"] || "events.title2"}
-        </span>
+        {text("events.title1")}{" "}
+        <span className="orange">{text("events.title2")}</span>
       </h5>
       <div className="events-bar">
         <div className="tabs">
-          <a
-            href="?status=all#events"
-            className={current == "all" ? "tab tab-active" : "tab"}
-          >
-            {txt["events.filter.all"] || "events.filter.all"}
-          </a>
-          <a
-            href="?status=live#events"
-            className={current == "live" ? "tab tab-active" : "tab"}
-          >
-            {txt["events.filter.live"] || "events.filter.live"}
-          </a>
-          <a
-            href="?status=upcoming#events"
-            className={current == "upcoming" ? "tab tab-active" : "tab"}
-          >
-            {txt["events.filter.upcoming"] || "events.filter.upcoming"}
-          </a>
-          <a
-            href="?status=completed#events"
-            className={current == "completed" ? "tab tab-active" : "tab"}
-          >
-            {txt["events.filter.completed"] || "events.filter.completed"}
-          </a>
+          {["all", "live", "upcoming", "completed"].map((filter) => (
+            <a
+              key={filter}
+              href={`?status=${filter}#events`}
+              className={current === filter ? "tab tab-active" : "tab"}
+            >
+              {text(`events.filter.${filter}`)}
+            </a>
+          ))}
         </div>
-        <a href="#" className="view-all">
-          {txt["events.view_all"] || "events.view_all"} →
+        <a href="?status=all#events" className="view-all">
+          {text("events.view_all")} →
         </a>
       </div>
       <div className="event-list">
-        {events.length == 0 && <p>{txt["events.empty"] || "events.empty"}</p>}
-        {events.map((ev: any, index: number) => (
-          <EventCard
-            key={index}
-            event={ev}
-            moreText={txt["events.more"] || "events.more"}
-          />
+        {events.length === 0 && <p>{text("events.empty")}</p>}
+        {events.map((ev) => (
+          <EventCard key={ev.id} event={ev} moreText={text("events.more")} />
         ))}
       </div>
     </div>

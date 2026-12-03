@@ -1,30 +1,50 @@
 "use client";
 
 import axios from "axios";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+
+import Notice from "@/components/Notice";
+
+interface DashboardEvent {
+  id: number;
+  title: string;
+  status: string;
+}
 
 export default function Dashboard() {
   const [locale, setLocale] = useState("en");
   const [title, setTitle] = useState("");
   const [subtitle, setSubtitle] = useState("");
-  const [events, setEvents] = useState<any>([]);
+  const [events, setEvents] = useState<DashboardEvent[]>([]);
+  const savedNoticeRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     document.title = "Dashboard";
-    axios.get(`/api/content?locale=${locale}`).then((res) => {
-      setTitle(res.data.data[locale]["hero.title"]);
-      setSubtitle(res.data.data[locale]["hero.subtitle"]);
-    });
-    axios.get(`/api/events?locale=${locale}&status=all`).then((res) => {
-      setEvents(res.data.data);
-    });
+    axios
+      .get(`/api/content?locale=${locale}`)
+      .then((res) => {
+        setTitle(res.data.data[locale]["hero.title"]);
+        setSubtitle(res.data.data[locale]["hero.subtitle"]);
+      })
+      .catch((error: unknown) => console.error(error));
+    axios
+      .get(`/api/events?locale=${locale}&status=all`)
+      .then((res) => {
+        setEvents(res.data.data);
+      })
+      .catch((error: unknown) => console.error(error));
   }, [locale]);
 
+  function showSaved() {
+    savedNoticeRef.current?.showModal();
+  }
+
   function saveText(key: string, value: string) {
-    axios.put("/api/content", { key, locale, value }).then(() => {
-      alert("Saved!");
-      window.location.reload();
-    });
+    axios
+      .put("/api/content", { key, locale, value })
+      .then(showSaved)
+      .catch((error: unknown) => console.error(error));
   }
 
   function saveEvent(id: number) {
@@ -37,15 +57,15 @@ export default function Dashboard() {
         title: titleInput.value,
         status: statusInput.value,
       })
-      .then(() => {
-        alert("Saved!");
-        window.location.reload();
-      });
+      .then(showSaved)
+      .catch((error: unknown) => console.error(error));
   }
 
   return (
     <div className="dashboard">
-      <a href="/en">back to site</a>
+      <Link href="/en" prefetch={false}>
+        back to site
+      </Link>
       <div className="dashboard-title">Dashboard</div>
 
       <div className="dashboard-box">
@@ -68,30 +88,32 @@ export default function Dashboard() {
           onChange={(e) => setTitle(e.target.value)}
           onPaste={(e) => e.preventDefault()}
         />
-        <div
+        <button
+          type="button"
           className="dashboard-btn"
           onClick={() => saveText("hero.title", title)}
         >
           Save
-        </div>
+        </button>
         <br />
         <textarea
           placeholder="Subtitle"
           value={subtitle}
           onChange={(e) => setSubtitle(e.target.value)}
         />
-        <div
+        <button
+          type="button"
           className="dashboard-btn"
           onClick={() => saveText("hero.subtitle", subtitle)}
         >
           Save
-        </div>
+        </button>
       </div>
 
       <div className="dashboard-box">
         <b>Events</b>
         <br />
-        {events.map((ev: any) => (
+        {events.map((ev) => (
           <div className="dashboard-row" key={`${ev.id}-${locale}`}>
             <input
               type="text"
@@ -104,12 +126,21 @@ export default function Dashboard() {
               <option value="live">live</option>
               <option value="completed">completed</option>
             </select>
-            <div className="dashboard-btn" onClick={() => saveEvent(ev.id)}>
+            <button
+              type="button"
+              className="dashboard-btn"
+              onClick={() => saveEvent(ev.id)}
+            >
               Save
-            </div>
+            </button>
           </div>
         ))}
       </div>
+      <Notice
+        dialogRef={savedNoticeRef}
+        message="Saved!"
+        onClose={() => window.location.reload()}
+      />
     </div>
   );
 }

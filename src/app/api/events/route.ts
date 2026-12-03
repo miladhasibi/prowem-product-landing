@@ -4,15 +4,19 @@ import { openDb } from "@/lib/db";
 import { audit } from "@/lib/telemetry/audit";
 
 function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+  return new Promise<void>((resolve) => {
+    setTimeout(resolve, ms);
+  });
 }
 
 // GET /api/events?locale=en&status=all
 export async function GET(request: Request) {
   const start = Date.now();
   const url = new URL(request.url);
-  const locale = url.searchParams.get("locale") || "en";
-  const status = url.searchParams.get("status") || "all";
+  const requestedLocale = url.searchParams.get("locale");
+  const requestedStatus = url.searchParams.get("status");
+  const locale = requestedLocale === "" ? "en" : (requestedLocale ?? "en");
+  const status = requestedStatus === "" ? "all" : (requestedStatus ?? "all");
 
   try {
     // wait a bit so the db is ready (fixes random empty page)
@@ -20,7 +24,7 @@ export async function GET(request: Request) {
     const db = openDb();
     let sql = "SELECT * FROM events";
 
-    if (status != "all") {
+    if (status !== "all") {
       sql = `${sql} WHERE status = '${status}'`;
     }
 
@@ -29,8 +33,7 @@ export async function GET(request: Request) {
 
     const data = [];
 
-    for (let i = 0; i < rows.length; i++) {
-      const row = rows[i];
+    for (const row of rows) {
       row.title = row[`title_${locale}`];
       row.description = row[`desc_${locale}`];
       data.push(row);
@@ -51,7 +54,8 @@ export async function GET(request: Request) {
 // PUT /api/events   body: { id, locale, title, status }
 export async function PUT(request: Request) {
   try {
-    const body = await request.json();
+    const body: { id: number; locale: string; title: string; status: string } =
+      await request.json();
     const db = openDb();
     db.prepare(
       `UPDATE events SET status = '${body.status}', title_${body.locale} = '${

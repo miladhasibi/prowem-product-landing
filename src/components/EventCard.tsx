@@ -1,12 +1,40 @@
 "use client";
 
-// @ts-ignore
-import moment from "moment/min/moment-with-locales";
+import moment from "moment";
+import Image from "next/image";
+import { useRef } from "react";
 
-export default function EventCard({ event, moreText }: any) {
+import Notice from "./Notice";
+
+export interface EventCardEvent {
+  id: number;
+  image: string;
+  status: string;
+  title: string;
+  description: string;
+  teams: number;
+  location: string;
+  start_date: string;
+}
+
+export default function EventCard({
+  event,
+  moreText,
+}: {
+  event: EventCardEvent;
+  moreText: string;
+}) {
+  const noticeRef = useRef<HTMLDialogElement>(null);
   return (
     <div className="event-card">
-      <img src={event.image} className="event-img" />
+      <Image
+        src={event.image}
+        alt=""
+        width={900}
+        height={648}
+        loading="eager"
+        className="event-img"
+      />
       <div className="event-body">
         <div className={`dot dot-${event.status}`} />
         <span className="event-status">{event.status}</span>
@@ -17,12 +45,14 @@ export default function EventCard({ event, moreText }: any) {
           <span>📍 {event.location}</span>
           <span>📅 {moment(event.start_date).format("MM/DD/YYYY")}</span>
         </div>
-        <span
+        <button
+          type="button"
           className="btn-orange btn-small"
-          onClick={() => alert("Coming soon")}
+          onClick={() => noticeRef.current?.showModal()}
         >
           {moreText} →
-        </span>
+        </button>
+        <Notice dialogRef={noticeRef} message="Coming soon" />
       </div>
     </div>
   );

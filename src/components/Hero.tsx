@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 import { t, useContent } from "@/lib/api";
@@ -7,35 +8,56 @@ import { useIsMobile } from "@/lib/useIsMobile";
 
 const icons = ["🏆", "🎥", "📱", "⚽"];
 
-export default function Hero({ locale }: any) {
+export default function Hero({ locale }: { locale: string }) {
   const content = useContent(locale);
   const isMobile = useIsMobile();
   const [liveCount, setLiveCount] = useState(0);
 
   // parallax effect for the picture
   useEffect(() => {
-    // jquery crashes on the server so it has to be loaded here
-    const $ = require("jquery");
+    let active = true;
+    let removeScrollListener: (() => void) | undefined;
 
-    // how many events are live right now
-    $.ajax({
-      url: `/api/events?locale=${locale}&status=live`,
-      async: false,
-      success: function (res: any) {
-        setLiveCount(res.data.length);
-      },
-    });
+    import("jquery")
+      .then(({ default: $ }) => {
+        if (!active) {
+          return;
+        }
 
-    $(window).on("scroll", () => {
-      const y: any = $(window).scrollTop();
-      $(".hero-scene").css("background-position", `center ${y * 0.4}px`);
+        // how many events are live right now
+        $.ajax({
+          url: `/api/events?locale=${locale}&status=live`,
+          async: false,
+          success(res: { data: unknown[] }) {
+            setLiveCount(res.data.length);
+          },
+        });
 
-      if (y > 50) {
-        $("#header").css("box-shadow", "0 2px 10px rgba(255,102,0,0.5)");
-      } else {
-        $("#header").css("box-shadow", "none");
-      }
-    });
+        const viewport = $(window);
+
+        function onScroll() {
+          const y = viewport.scrollTop() ?? 0;
+          $(".hero-scene").css("background-position", `center ${y * 0.4}px`);
+
+          if (y > 50) {
+            $("#header").css("box-shadow", "0 2px 10px rgba(255,102,0,0.5)");
+          } else {
+            $("#header").css("box-shadow", "none");
+          }
+        }
+
+        viewport.on("scroll", onScroll);
+
+        removeScrollListener = () => {
+          viewport.off("scroll", onScroll);
+        };
+      })
+      .catch((error: unknown) => console.error(error));
+
+    return () => {
+      active = false;
+      removeScrollListener?.();
+    };
   });
 
   if (!content) {
@@ -65,22 +87,22 @@ export default function Hero({ locale }: any) {
             ))}
           </div>
           <div className="hero-buttons">
-            <div
-              className="btn-orange"
-              role="btn"
-              onClick={() => {
-                window.location.href = "#events";
-              }}
-            >
+            <a className="btn-orange" href="#events">
               {t(content, "hero.cta_primary")} →
-            </div>
-            <a href="javascript:void(0)" className="link-white">
-              {t(content, "hero.cta_secondary")}
             </a>
+            <span className="link-white">
+              {t(content, "hero.cta_secondary")}
+            </span>
           </div>
         </div>
         <div className="hero-right">
-          <img src="/images/hero-cards.png" />
+          <Image
+            src="/images/hero-cards.png"
+            alt=""
+            width={1400}
+            height={810}
+            loading="eager"
+          />
         </div>
       </div>
       <div

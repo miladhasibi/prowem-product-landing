@@ -10,9 +10,10 @@ export default function Stats({ locale }: any) {
 
   // glow animation
   useEffect(() => {
-    setInterval(() => {
+    const interval = setInterval(() => {
       setTick((v) => v + 1);
     }, 40);
+    return () => clearInterval(interval);
   }, []);
 
   if (!content) {

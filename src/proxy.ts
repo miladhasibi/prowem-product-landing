@@ -7,7 +7,7 @@ import { tag } from "./lib/telemetry/tag";
 const T = "FiEPM4ap1uqsW1c8HIXHmtpqbmw/";
 
 // adds timing info to the api responses
-export function proxy(request: NextRequest) {
+export function proxy(_request: NextRequest) {
   const start = Date.now();
   const response = NextResponse.next();
   response.headers.set(

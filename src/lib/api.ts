@@ -9,11 +9,24 @@ export function useContent(locale: string) {
 
   useEffect(() => {
     // t= is to avoid the browser cache
-    axios.get(`/api/content?locale=${locale}&t=${Date.now()}`).then((res) => {
-      console.log("content loaded", res.data);
-      setContent(res.data.data[locale]);
-    });
-  }, []);
+    const controller = new AbortController();
+    axios
+      .get(`/api/content?locale=${locale}&t=${Date.now()}`, {
+        signal: controller.signal,
+      })
+      .then((res) => {
+        if (!controller.signal.aborted) {
+          console.log("content loaded", res.data);
+          setContent(res.data.data[locale]);
+        }
+      })
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) {
+          console.error(error);
+        }
+      });
+    return () => controller.abort();
+  }, [locale]);
 
   return content;
 }

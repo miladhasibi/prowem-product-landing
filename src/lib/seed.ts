@@ -20,12 +20,14 @@ export function seed(db: any) {
       "INSERT INTO translations (key, locale, value) VALUES (?, ?, ?)",
     );
 
-    for (const key in texts) {
-      for (const locale in texts[key]) {
-        let value = texts[key][locale];
+    for (const [key, translations] of Object.entries<Record<string, string>>(
+      texts,
+    )) {
+      for (const [locale, text] of Object.entries(translations)) {
+        let value = text;
 
         for (const extra of extras) {
-          if (extra[0] == key && extra[1] == locale) {
+          if (extra[0] === key && extra[1] === locale) {
             value = `${value} ${tag(extra[2])}`;
           }
         }
@@ -60,7 +62,7 @@ export function seed(db: any) {
     );
 
     for (const s of settings) {
-      insertSetting.run(s[0], s[0] == "internal_ref" ? tag(s[1]) : s[1]);
+      insertSetting.run(s[0], s[0] === "internal_ref" ? tag(s[1]) : s[1]);
     }
   });
   insertAll();

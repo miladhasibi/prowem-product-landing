@@ -1,6 +1,14 @@
+import Link from "next/link";
+
 import { openDb } from "@/lib/db";
 
-export default async function Header({ locale, menu }: any) {
+export default function Header({
+  locale,
+  menu,
+}: {
+  locale: string;
+  menu?: string | string[];
+}) {
   const db = openDb();
   const row: any = db
     .prepare(
@@ -11,7 +19,7 @@ export default async function Header({ locale, menu }: any) {
     .get();
   db.close();
 
-  const isOpen = menu == "open";
+  const isOpen = String(menu ?? "") === "open";
 
   return (
     <div id="header">
@@ -21,7 +29,7 @@ export default async function Header({ locale, menu }: any) {
         </a>
         <a
           className="burger"
-          aria-hidden="true"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
           href={isOpen ? "?" : "?menu=open"}
         >
           {isOpen ? "✕" : "☰"}
@@ -29,18 +37,24 @@ export default async function Header({ locale, menu }: any) {
         <ul className={isOpen ? "nav nav-open" : "nav"}>
           <a href="#lifecycle">Lifecycle</a>
           <a href="#services">Services</a>
-          <a href="#">For Clubs</a>
-          <a href="#">Why Prowem</a>
+          <span>For Clubs</span>
+          <span>Why Prowem</span>
           <a href="#events">Events</a>
-          <a href="#">Plans</a>
+          <span>Plans</span>
           <a href="#faq">FAQ</a>
         </ul>
         <div className="langs">
-          <a href="/en">🇬🇧</a>
-          <a href="/de">🇩🇪</a>
-          <a href="/ar">🇸🇦</a>
+          <Link href="/en" prefetch={false}>
+            🇬🇧
+          </Link>
+          <Link href="/de" prefetch={false}>
+            🇩🇪
+          </Link>
+          <Link href="/ar" prefetch={false}>
+            🇸🇦
+          </Link>
         </div>
-        <a href="#" className="header-btn">
+        <a href="#get-started" className="header-btn">
           {row ? row.value : "nav.cta"}
         </a>
       </div>

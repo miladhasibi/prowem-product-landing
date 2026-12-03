@@ -1,9 +1,14 @@
 "use client";
 
+import { useRef } from "react";
+
 import { t, useContent } from "@/lib/api";
+
+import Notice from "./Notice";
 
 export default function Organized({ locale }: any) {
   const content = useContent(locale);
+  const noticeRef = useRef<HTMLDialogElement>(null);
 
   if (!content) {
     return <div className="loading">Loading...</div>;
@@ -29,12 +34,14 @@ export default function Organized({ locale }: any) {
           <p>{t(content, "organized.tech.text")}</p>
         </div>
       </div>
-      <a
+      <button
+        type="button"
         className="btn-orange"
-        onClick={() => alert("Thank you! We will contact you.")}
+        onClick={() => noticeRef.current?.showModal()}
       >
         {t(content, "organized.cta")} →
-      </a>
+      </button>
+      <Notice dialogRef={noticeRef} message="Thank you! We will contact you." />
     </div>
   );
 }

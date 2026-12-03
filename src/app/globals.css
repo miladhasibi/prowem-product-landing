@@ -77,7 +77,8 @@ p {
   padding: 0;
 }
 
-.nav a {
+.nav a,
+.nav span {
   margin-right: 22px;
   font-size: 11px;
   color: #888;
@@ -172,6 +173,10 @@ p {
   border: none;
 }
 
+button.btn-orange {
+  font-family: inherit;
+}
+
 .link-white {
   margin-left: 30px;
   font-size: 11px;
@@ -264,7 +269,6 @@ p {
   font-size: 10px;
   color: #444;
   text-decoration: underline;
-  cursor: pointer;
 }
 
 /* ---------- paperwork ---------- */
@@ -572,7 +576,8 @@ p {
   z-index: 9999;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-links span {
   display: block;
   font-size: 11px;
   color: #555;
@@ -666,6 +671,7 @@ p {
   margin-left: 6px;
   cursor: pointer;
   border: 1px solid #999;
+  font: inherit;
 }
 
 .dashboard-row {
@@ -705,7 +711,8 @@ p {
     width: 100%;
   }
 
-  .nav a {
+  .nav a,
+  .nav span {
     display: block;
     font-size: 14px;
     line-height: 34px;

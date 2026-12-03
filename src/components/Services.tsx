@@ -1,6 +1,7 @@
 "use client";
 
 import _ from "lodash";
+import Image from "next/image";
 
 import { t, useContent } from "@/lib/api";
 
@@ -32,10 +33,16 @@ export default function Services({ locale }: any) {
             <div className="service-num">{item.num}</div>
             <h2>{item.title}</h2>
             <p>{item.text}</p>
-            {index == 1 && (
-              <img src="/images/service-live.png" width="300" height="300" />
+            {index === 1 && (
+              <Image
+                src="/images/service-live.png"
+                alt=""
+                width={300}
+                height={300}
+                loading="eager"
+              />
             )}
-            <a className="service-more">click here</a>
+            <span className="service-more">click here</span>
           </div>
         ))}
       </div>

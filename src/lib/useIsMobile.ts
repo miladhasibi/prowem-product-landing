@@ -8,9 +8,12 @@ export function useIsMobile() {
   );
 
   useEffect(() => {
-    window.addEventListener("resize", () => {
+    function onResize() {
       setIsMobile(window.innerWidth < 768);
-    });
+    }
+
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
 
   return isMobile;
