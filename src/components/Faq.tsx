@@ -1,12 +1,8 @@
 import { openDb } from "@/lib/db";
 
-export default function Faq({
-  locale,
-  open,
-}: {
-  locale: string;
-  open?: string | string[];
-}) {
+import FaqAccordion from "./FaqAccordion";
+
+export default function Faq({ locale }: { locale: string }) {
   const db = openDb();
   const rows = db
     .prepare<[], { key: string; value: string }>(
@@ -28,34 +24,20 @@ export default function Faq({
     return value === "" ? key : (value ?? key);
   }
 
-  const openQuestion = Number(open);
+  const items = [1, 2, 3].map((number) => ({
+    number,
+    question: text(`faq.${number}.q`),
+    answer: text(`faq.${number}.a`),
+  }));
 
   return (
     <div className="faq" id="faq">
       <h6 className="faq-eyebrow">{text("faq.eyebrow")}</h6>
-      <h1 className="section-title" id="title">
+      <h1 className="faq-title" id="title">
         {text("faq.title")}
       </h1>
-      <p className="section-sub">{text("faq.text")}</p>
-      <div className="faq-list">
-        {[1, 2, 3].map((n) => {
-          const isOpen = openQuestion === n;
-
-          return (
-            <div className="faq-item" key={n}>
-              <a
-                href={isOpen ? "?#faq" : `?faq=${n}#faq`}
-                className="faq-q"
-                aria-expanded={isOpen}
-              >
-                <span className="orange">0{n}</span> {text(`faq.${n}.q`)}
-                <span className="faq-sign">{isOpen ? "−" : "+"}</span>
-              </a>
-              {isOpen && <div className="faq-a">{text(`faq.${n}.a`)}</div>}
-            </div>
-          );
-        })}
-      </div>
+      <p className="faq-intro">{text("faq.text")}</p>
+      <FaqAccordion items={items} />
     </div>
   );
 }

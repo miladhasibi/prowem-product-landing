@@ -243,7 +243,7 @@ export const texts: any = {
     de: "Erstelle, streame, veröffentliche und steigere deine Sportpräsenz über eine vernetzte Plattform für moderne Teams, Vereine und Veranstalter.",
     ar: "أنشئ وبُثّ وانشر ووسّع حضورك الرياضي عبر منصة واحدة مترابطة صُممت للفرق والأندية والمنظمين العصريين.",
   },
-  "cta.button": { en: "Get started free", ar: "ابدأ مجانًا" },
+  "cta.button": { en: "Get started Now", ar: "ابدأ مجانًا" },
 
   "faq.eyebrow": {
     en: "Frequently asked questions",

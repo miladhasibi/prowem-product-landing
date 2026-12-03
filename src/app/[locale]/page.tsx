@@ -26,7 +26,7 @@ export default async function Page(props: any) {
       <Organized locale={locale} />
       <Stats locale={locale} />
       <Cta locale={locale} />
-      <Faq locale={locale} open={searchParams.faq} />
+      <Faq locale={locale} />
       <Footer locale={locale} />
     </div>
   );

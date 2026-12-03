@@ -121,12 +121,10 @@ export default function Services({ locale }: any) {
                           loading="eager"
                         />
                       </picture>
-                      {isLive && (
-                        <div
-                          className="service-preview-progress"
-                          aria-hidden="true"
-                        />
-                      )}
+                      <div
+                        className="service-preview-progress"
+                        aria-hidden="true"
+                      />
                     </div>
                   </div>
                 </div>
