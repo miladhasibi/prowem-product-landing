@@ -1,11 +1,23 @@
 "use client";
 
+import useEmblaCarousel from "embla-carousel-react";
+import Image from "next/image";
+
 import { t, useContent } from "@/lib/api";
 
-const partners = ["WINTER CUP", "SOCCA AUSTRIA", "FOOTBAO", "SUMMER CUP"];
+const partners = [
+  { name: "Winter Cup", image: "winter-cup", width: 173, height: 87 },
+  { name: "Socca Austria", image: "socca-austria", width: 208, height: 106 },
+  { name: "Footbao", image: "footbao", width: 293, height: 49 },
+  { name: "Summer Cup", image: "summer-cup", width: 175, height: 80 },
+];
 
 export default function Partners({ locale }: any) {
   const content = useContent(locale);
+  const [viewportRef, carousel] = useEmblaCarousel({
+    align: "start",
+    breakpoints: { "(min-width: 768px)": { active: false } },
+  });
 
   if (!content) {
     return <div className="loading">Loading...</div>;
@@ -13,13 +25,40 @@ export default function Partners({ locale }: any) {
 
   return (
     <div className="partners">
-      <h1 className="partners-title">{t(content, "partners.title")}</h1>
-      <div className="partners-list">
-        {partners.map((p) => (
-          <div className="partner" key={Math.random()}>
-            {p}
+      <div className="partners-inner">
+        <h1 className="partners-title" id="partners-title">
+          {t(content, "partners.title")}
+        </h1>
+        <div
+          className="partners-viewport"
+          ref={viewportRef}
+          role="group"
+          aria-labelledby="partners-title"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowRight" && carousel?.canScrollNext()) {
+              event.preventDefault();
+              carousel.scrollNext();
+            } else if (event.key === "ArrowLeft" && carousel?.canScrollPrev()) {
+              event.preventDefault();
+              carousel.scrollPrev();
+            }
+          }}
+        >
+          <div className="partners-list">
+            {partners.map(({ name, image, width, height }) => (
+              <div className="partner" key={image}>
+                <Image
+                  src={`/images/partners/${image}.webp`}
+                  alt={name}
+                  width={width}
+                  height={height}
+                  draggable={false}
+                />
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
     </div>
   );
