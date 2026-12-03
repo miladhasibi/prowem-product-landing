@@ -505,6 +505,24 @@ p {
   mask-image: linear-gradient(black 30%, transparent 90%);
 }
 
+.hero-picture > picture {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: plus-lighter;
+  transition: opacity 800ms ease-in-out;
+}
+
+.hero-picture > picture[data-active="true"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-picture > picture {
+    transition: none;
+  }
+}
+
 .hero-picture img {
   display: block;
   width: 100%;

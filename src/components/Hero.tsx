@@ -11,6 +11,7 @@ const slides = [
   "/images/hero-stadium.webp",
   "/images/hero-trophy.webp",
 ];
+const slideInterval = 6000;
 
 const featureIcons = [
   <path
@@ -49,25 +50,33 @@ export default function Hero({ locale }: { locale: string }) {
     return () => window.removeEventListener("scroll", syncHeader);
   }, []);
 
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setSlide((slide + 1) % slides.length);
+    }, slideInterval);
+
+    return () => window.clearTimeout(timer);
+  }, [slide]);
+
   function changeSlide(direction: number) {
     setSlide((index) => (index + direction + slides.length) % slides.length);
   }
 
   return (
     <div className="hero" ref={heroRef} data-at-top="" data-slide={slide}>
-      <picture className="hero-picture">
-        <source
-          media="(max-width: 767px)"
-          srcSet="/images/hero-clubhouse-mobile.webp"
-        />
-        <Image
-          src={slides[slide]}
-          alt=""
-          width={1672}
-          height={941}
-          loading="eager"
-        />
-      </picture>
+      <div className="hero-picture">
+        {slides.map((src, index) => (
+          <picture key={src} data-active={index === slide}>
+            {index === 0 && (
+              <source
+                media="(max-width: 767px)"
+                srcSet="/images/hero-clubhouse-mobile.webp"
+              />
+            )}
+            <Image src={src} alt="" width={1672} height={941} loading="eager" />
+          </picture>
+        ))}
+      </div>
 
       <div className="hero-inner">
         {content ? (
