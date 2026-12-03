@@ -307,10 +307,9 @@ p {
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
-  width: 100vw;
+  width: 100%;
   min-height: clamp(740px, 52.083vw, 1100px);
   margin-top: calc(-1 * var(--header-height));
-  margin-inline: calc(-1 * max(0px, (100vw - 1200px) / 2));
   overflow: hidden;
   background: #0b1218;
   color: #f0f0f0;
@@ -513,9 +512,7 @@ p {
 
 @media (max-width: 767px) {
   .hero {
-    width: 100%;
     min-height: clamp(680px, 205vw, 1150px);
-    margin-inline: 0;
     text-align: center;
   }
 
@@ -598,8 +595,7 @@ button.btn-orange {
 /* ---------- partners ---------- */
 
 .partners {
-  width: 100vw;
-  margin-inline: calc(-1 * max(0px, (100vw - 1200px) / 2));
+  width: 100%;
   padding-block: 10px 40px;
   background: #0b1218;
 }
@@ -688,8 +684,7 @@ button.btn-orange {
   --services-fade-delay: 65ms;
   --services-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   box-sizing: border-box;
-  width: 100vw;
-  margin-inline: calc(-1 * max(0px, (100vw - 1200px) / 2));
+  width: 100%;
   padding-block: clamp(100px, 8.5vw, 164px) clamp(112px, 11.46vw, 220px);
   background: #0b1218;
   color: #f0f0f0;
@@ -1128,13 +1123,6 @@ button.btn-orange {
   }
 }
 
-@media (max-width: 767px) {
-  .services {
-    width: 100%;
-    margin-inline: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .services {
     --services-motion: 0ms;
@@ -1148,8 +1136,7 @@ button.btn-orange {
 .paperwork {
   --paperwork-coral: #ff6249;
   box-sizing: border-box;
-  width: 100vw;
-  margin-inline: calc(-1 * max(0px, (100vw - 1200px) / 2));
+  width: 100%;
   padding-block: clamp(72px, 5.21vw, 100px) clamp(128px, 12.5vw, 240px);
   overflow: hidden;
   background:
@@ -1276,8 +1263,6 @@ button.btn-orange {
 
 @media (max-width: 767px) {
   .paperwork {
-    width: 100%;
-    margin-inline: 0;
     padding-block: 12px 26px;
     background: #0b1218;
   }
@@ -1325,8 +1310,7 @@ button.btn-orange {
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
-  width: 100vw;
-  margin-inline: calc(-1 * max(0px, (100vw - 1200px) / 2));
+  width: 100%;
   padding-block: clamp(54px, 3.65vw, 70px) clamp(100px, 8.33vw, 160px);
   overflow: hidden;
   background: #0b1218;
@@ -1595,8 +1579,6 @@ button.btn-orange {
 @media (max-width: 767px) {
   .events {
     --event-gap: 18px;
-    width: 100%;
-    margin-inline: 0;
     padding-block: 124px 140px;
   }
 
@@ -1685,8 +1667,7 @@ button.btn-orange {
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
-  width: 100vw;
-  margin-inline: calc(-1 * max(0px, (100vw - 1200px) / 2));
+  width: 100%;
   padding: clamp(72px, 5.73vw, 110px) 20px clamp(48px, 4.17vw, 80px);
   background: linear-gradient(
     180deg,
@@ -1826,8 +1807,6 @@ button.btn-orange {
 
 @media (max-width: 767px) {
   .organized {
-    width: 100%;
-    margin-inline: 0;
     padding-block: 0 clamp(58px, 16vw, 104px);
     background: linear-gradient(
       180deg,
@@ -1901,18 +1880,17 @@ button.btn-orange {
 .stats,
 .cta {
   box-sizing: border-box;
-  width: 100vw;
-  margin-inline: calc(-1 * max(0px, (100vw - 1200px) / 2));
+  width: 100%;
   background-color: #0b1218;
 }
 
 .stats {
-  --stats-width: min(79.167vw, 1520px);
+  --stats-width: min(79.167%, 1520px);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(10px, 1.04vw, 20px);
   padding-block: clamp(118px, 12.3vw, 236px) clamp(130px, 14vw, 270px);
-  padding-inline: calc((100vw - var(--stats-width)) / 2);
+  padding-inline: calc((100% - var(--stats-width)) / 2);
   font-family: "Bebas Neue", Arial, sans-serif;
 }
 
@@ -2060,14 +2038,8 @@ button.btn-orange {
 }
 
 @media (max-width: 767px) {
-  .stats,
-  .cta {
-    width: 100%;
-    margin-inline: 0;
-  }
-
   .stats {
-    --stats-width: min(calc(100vw - 40px), 480px);
+    --stats-width: min(calc(100% - 40px), 480px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(10px, 3.08vw, 16px);
     padding-block: clamp(80px, 24vw, 104px) clamp(165px, 50vw, 220px);
@@ -2155,8 +2127,7 @@ button.btn-orange {
 .faq,
 .footer {
   box-sizing: border-box;
-  width: 100vw;
-  margin-inline: calc(-1 * max(0px, (100vw - 1200px) / 2));
+  width: 100%;
   font-family: "Prowem Header Inter", Arial, sans-serif;
 }
 
@@ -2416,12 +2387,6 @@ button.btn-orange {
 }
 
 @media (max-width: 767px) {
-  .faq,
-  .footer {
-    width: 100%;
-    margin-inline: 0;
-  }
-
   .faq {
     padding-block: clamp(62px, 19vw, 100px) clamp(72px, 22vw, 100px);
     background-size: 64px 64px;
@@ -2525,8 +2490,6 @@ button.btn-orange {
   }
 
   .partners {
-    width: 100%;
-    margin-inline: 0;
     padding-block: 26px 28px;
   }
 
