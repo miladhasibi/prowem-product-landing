@@ -9,28 +9,36 @@ import Paperwork from "@/components/Paperwork";
 import Partners from "@/components/Partners";
 import Services from "@/components/Services";
 import Stats from "@/components/Stats";
-import { getContent } from "@/lib/data";
+import { getLandingContent } from "@/lib/landing-data";
 import { getTextDirection } from "@/lib/locale";
 
 export default async function Page(props: any) {
   const params = await props.params;
   const searchParams = await props.searchParams;
   const locale = params.locale;
-  const content = getContent(locale);
+  const content = getLandingContent(locale);
 
   return (
     <div id="wrapper" lang={locale} dir={getTextDirection(locale)}>
-      <Header locale={locale} menu={searchParams.menu} content={content} />
-      <Hero content={content} />
-      <Partners locale={locale} content={content} />
-      <Services content={content} />
-      <Paperwork />
-      <Events locale={locale} status={searchParams.status} content={content} />
-      <Organized content={content} />
-      <Stats content={content} />
-      <Cta content={content} />
-      <Faq content={content} />
-      <Footer content={content} />
+      <Header
+        locale={locale}
+        menu={searchParams.menu}
+        content={content.header}
+      />
+      <Hero content={content.hero} />
+      <Partners locale={locale} content={content.partners} />
+      <Services content={content.services} />
+      <Paperwork content={content.paperwork} />
+      <Events
+        locale={locale}
+        status={searchParams.status}
+        content={content.events}
+      />
+      <Organized content={content.organized} />
+      <Stats content={content.stats} />
+      <Cta content={content.cta} />
+      <Faq content={content.faq} />
+      <Footer content={content.footer} />
     </div>
   );
 }

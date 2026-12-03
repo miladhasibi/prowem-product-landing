@@ -1,4 +1,4 @@
-import { getContent, getEvents } from "@/lib/data";
+import { getLandingContent } from "@/lib/landing-data";
 
 import DashboardEditor from "./DashboardEditor";
 import DashboardEditorSkeleton from "./DashboardEditorSkeleton";
@@ -14,22 +14,11 @@ export default async function Dashboard({
     requestedLocale === "de" || requestedLocale === "ar"
       ? requestedLocale
       : "en";
-  const content = getContent(locale);
-  const events = getEvents(locale).map(({ id, title, status }) => ({
-    id,
-    title,
-    status,
-  }));
+  const content = getLandingContent(locale);
 
   return (
     <DashboardLocale locale={locale} fallback={<DashboardEditorSkeleton />}>
-      <DashboardEditor
-        key={locale}
-        locale={locale}
-        initialTitle={content["hero.title"] ?? ""}
-        initialSubtitle={content["hero.subtitle"] ?? ""}
-        events={events}
-      />
+      <DashboardEditor key={locale} locale={locale} content={content} />
     </DashboardLocale>
   );
 }

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import type { Content } from "@/lib/data";
+import type { SectionContent } from "@/lib/landing-sections";
 
 import HeaderMenu from "./HeaderMenu";
 
@@ -12,18 +12,16 @@ export default function Header({
 }: {
   locale: string;
   menu?: string | string[];
-  content: Content;
+  content: SectionContent;
 }) {
-  const cta = content["nav.cta"] ?? "nav.cta";
-  const ctaLabel =
-    locale === "en" && cta === "Get Started" ? "Get started" : cta;
+  const { fields, lists } = content;
 
   return (
     <header id="header">
       <div className="header-inner">
         <a href={`/${locale}`} className="header-logo">
           <Image
-            src="/images/logo.png"
+            src={fields.logo}
             alt="Prowem"
             width={618}
             height={114}
@@ -33,21 +31,11 @@ export default function Header({
         <HeaderMenu initiallyOpen={String(menu ?? "") === "open"}>
           <nav aria-label="Main navigation">
             <ul className="header-nav">
-              <li>
-                <a href="#lifecycle">Lifecycle</a>
-              </li>
-              <li>
-                <a href="#services">Services</a>
-              </li>
-              <li>For Clubs</li>
-              <li>Why Prowem</li>
-              <li>
-                <a href="#events">Details</a>
-              </li>
-              <li>Plans</li>
-              <li>
-                <a href="#faq">FAQ</a>
-              </li>
+              {lists.links.map(({ itemId, href, label }) => (
+                <li key={itemId}>
+                  {href ? <a href={href}>{label}</a> : label}
+                </li>
+              ))}
             </ul>
           </nav>
           <details className="header-languages">
@@ -72,8 +60,8 @@ export default function Header({
               </li>
             </ul>
           </details>
-          <a href="#get-started" className="header-btn">
-            {ctaLabel}
+          <a href={fields.ctaLink} className="header-btn">
+            {fields.cta}
           </a>
         </HeaderMenu>
       </div>

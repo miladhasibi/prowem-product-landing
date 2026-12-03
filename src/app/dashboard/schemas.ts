@@ -1,37 +1,113 @@
 import * as v from "valibot";
 
+import type { ContentField, SectionId } from "@/lib/landing-sections";
+
+import { getSectionDefinition } from "@/lib/landing-sections";
+
 export const localeSchema = v.picklist(
   ["en", "de", "ar"],
   "Choose a supported language.",
 );
 
-export const heroKeySchema = v.picklist(
-  ["hero.title", "hero.subtitle"],
-  "This text field is unavailable.",
-);
-
 export type DashboardLanguage = v.InferOutput<typeof localeSchema>;
-export type HeroKey = v.InferOutput<typeof heroKeySchema>;
 
-export const heroTextSchema = v.object({
-  value: v.pipe(
-    v.string("Enter text before saving."),
-    v.check((value) => value.trim().length > 0, "Enter text before saving."),
-  ),
-});
+function isDestination(value: string, image: boolean) {
+  const base = "https://prowem.invalid";
+  const url = URL.parse(value, base);
 
-export const eventStatuses = ["upcoming", "live", "completed"] as const;
+  if (!url || value !== value.trim()) return false;
 
-export const eventFormSchema = v.object({
-  title: v.pipe(
-    v.string("Enter an event title."),
-    v.check((title) => title.trim().length > 0, "Enter an event title."),
-  ),
-  status: v.pipe(
-    v.string("Choose a valid event status."),
+  if (value.startsWith("/")) {
+    return !value.startsWith("//") && url.origin === base;
+  }
+
+  if (value.startsWith("#")) return !image;
+
+  return (
+    /^https?:\/\//i.test(value) ||
+    (!image && ["mailto:", "tel:"].includes(url.protocol))
+  );
+}
+
+function fieldSchema({ label, kind, options, optional }: ContentField) {
+  if (options) {
+    return v.pipe(
+      v.string(),
+      v.check(
+        (value) => options.some((option) => option.value === value),
+        `Choose ${label.toLowerCase()}.`,
+      ),
+    );
+  }
+
+  if (kind === "image" || kind === "link") {
+    return v.pipe(
+      v.string(),
+      v.check(
+        (value) =>
+          (optional && value === "") || isDestination(value, kind === "image"),
+        `Enter a valid ${label.toLowerCase()} path or URL.`,
+      ),
+    );
+  }
+
+  if (kind === "integer") {
+    return v.pipe(
+      v.string(),
+      v.check(
+        (value) => /^\d+$/.test(value) && Number.isSafeInteger(Number(value)),
+        `Enter a whole number for ${label.toLowerCase()}.`,
+      ),
+    );
+  }
+
+  if (kind === "date") {
+    return v.pipe(
+      v.string(),
+      v.isoDate(`Enter a valid ${label.toLowerCase()}.`),
+    );
+  }
+
+  return v.pipe(
+    v.string(),
     v.check(
-      (status) => eventStatuses.some((option) => option === status),
-      "Choose a valid event status.",
+      (value) => value.trim().length > 0,
+      `Enter ${label.toLowerCase()}.`,
     ),
-  ),
-});
+  );
+}
+
+function fieldsSchema(fields: readonly ContentField[]) {
+  return v.object(
+    Object.fromEntries(fields.map((field) => [field.name, fieldSchema(field)])),
+  );
+}
+
+export function sectionSchema(id: SectionId) {
+  const { fields, lists } = getSectionDefinition(id);
+
+  return v.object({
+    fields: fieldsSchema(fields),
+    lists: v.object(
+      Object.fromEntries(
+        lists.map((list) => [
+          list.name,
+          v.pipe(
+            v.array(
+              v.object({
+                ...fieldsSchema(list.fields).entries,
+                itemId: v.string(),
+              }),
+            ),
+            v.check(
+              (items) =>
+                new Set(items.map(({ itemId }) => itemId)).size ===
+                items.length,
+              "Each item must have a unique ID.",
+            ),
+          ),
+        ]),
+      ),
+    ),
+  });
+}

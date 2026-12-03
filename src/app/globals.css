@@ -115,7 +115,9 @@ p {
 }
 
 .header-nav {
+  flex-wrap: wrap;
   gap: clamp(14px, 1.667vw, 32px);
+  row-gap: 8px;
   white-space: nowrap;
 }
 
@@ -841,6 +843,12 @@ button.btn-orange {
   gap: 24px;
 }
 
+@media (min-width: 768px) {
+  .partners-list:has(> :nth-child(5)) {
+    flex-wrap: wrap;
+  }
+}
+
 .partner {
   flex: 0 1 auto;
   min-width: 0;
@@ -950,6 +958,10 @@ button.btn-orange {
 .services-list {
   display: flex;
   gap: var(--services-gap);
+}
+
+.services-list + .services-list {
+  margin-top: var(--services-gap);
 }
 
 .service {
@@ -1163,7 +1175,8 @@ button.btn-orange {
 .service-preview {
   box-sizing: border-box;
   width: calc(
-    var(--services-row-width) - 4 * var(--service-card-width) - 3 *
+    var(--services-row-width) - var(--service-count) *
+      var(--service-card-width) - (var(--service-count) - 1) *
       var(--services-gap) - 2px
   );
   padding-block: var(--service-padding);
@@ -1261,6 +1274,10 @@ button.btn-orange {
     display: grid;
     gap: 18px;
     margin-top: 16px;
+  }
+
+  .services-list + .services-list {
+    margin-top: 18px;
   }
 
   .service,

@@ -1,19 +1,19 @@
 import Image from "next/image";
 
-import type { Content } from "@/lib/data";
-
-import { t } from "@/lib/data";
+import type { SectionContent } from "@/lib/landing-sections";
 
 import FooterEffects from "./FooterEffects";
 
-export default function Footer({ content }: { content: Content }) {
+export default function Footer({ content }: { content: SectionContent }) {
+  const { fields, lists } = content;
+
   return (
     <div className="footer">
       <FooterEffects />
       <div className="footer-inner">
         <div className="footer-top">
           <Image
-            src="/images/logo.png"
+            src={fields.logo}
             alt="Prowem"
             width={618}
             height={114}
@@ -21,41 +21,42 @@ export default function Footer({ content }: { content: Content }) {
             className="footer-logo"
           />
           <div>
-            <p className="footer-label">Info</p>
+            <p className="footer-label">{fields.info}</p>
             <div className="footer-links">
-              <a href="#lifecycle">Lifecycle</a>
-              <a href="#services">Capabilities</a>
-              <span>For Clubs</span>
-              <span>Why Prowem</span>
-              <a href="#events">Details</a>
-              <span>Plans</span>
-              <a href="#faq">FAQ</a>
+              {lists.links.map(({ itemId, href, label }) =>
+                href ? (
+                  <a key={itemId} href={href}>
+                    {label}
+                  </a>
+                ) : (
+                  <span key={itemId}>{label}</span>
+                ),
+              )}
             </div>
           </div>
           <div>
-            <p className="footer-label">Contact us</p>
+            <p className="footer-label">{fields.contact}</p>
             <div className="footer-links">
-              <a dir="ltr" href="tel:+19809712419">
-                +1 980 971-24-19
-              </a>
-              <a dir="ltr" href="mailto:hello@logoipsum.com">
-                hello@logoipsum.com
-              </a>
+              {lists.contacts.map(({ itemId, href, label }) => (
+                <a key={itemId} dir="auto" href={href}>
+                  {label}
+                </a>
+              ))}
             </div>
           </div>
           <div>
-            <p className="footer-label">Find us</p>
+            <p className="footer-label">{fields.location}</p>
             <div className="footer-links">
-              <span dir="ltr">1901 Thornridge Cir. Shiloh, Hawaii 81063</span>
-              <span className="footer-hours" dir="ltr">
-                Everyday from 10 am to 8 pm
+              <span dir="auto">{fields.address}</span>
+              <span className="footer-hours" dir="auto">
+                {fields.hours}
               </span>
             </div>
           </div>
         </div>
         <div className="footer-bottom">
-          <p>{t(content, "footer.copyright")}</p>
-          <span>Privacy</span>
+          <p>{fields.copyright}</p>
+          <span>{fields.privacy}</span>
         </div>
       </div>
     </div>

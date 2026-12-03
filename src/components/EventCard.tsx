@@ -10,10 +10,12 @@ export default function EventCard({
   event,
   statusText,
   moreText,
+  notice,
 }: {
-  event: EventData;
+  event: Omit<EventData, "id">;
   statusText: string;
   moreText: string;
+  notice: string;
 }) {
   return (
     <div className="event-card">
@@ -57,7 +59,7 @@ export default function EventCard({
             {moment(event.start_date).format("MM/DD/YYYY")}
           </span>
         </div>
-        <NoticeButton className="event-more" message="Coming soon">
+        <NoticeButton className="event-more" message={notice}>
           {moreText}{" "}
           <span aria-hidden="true">
             <ArrowLink />

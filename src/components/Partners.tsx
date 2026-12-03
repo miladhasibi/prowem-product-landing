@@ -1,45 +1,52 @@
 import Image from "next/image";
 
-import type { Content } from "@/lib/data";
+import type { SectionContent } from "@/lib/landing-sections";
 
-import { t } from "@/lib/data";
 import { getTextDirection } from "@/lib/locale";
 
 import PartnersRail from "./PartnersRail";
 
-const partners = [
-  { name: "Winter Cup", image: "winter-cup", width: 173, height: 87 },
-  { name: "Socca Austria", image: "socca-austria", width: 208, height: 106 },
-  { name: "Footbao", image: "footbao", width: 293, height: 49 },
-  { name: "Summer Cup", image: "summer-cup", width: 175, height: 80 },
-];
+const logoSizes: Record<string, [number, number] | undefined> = {
+  "/images/partners/winter-cup.webp": [173, 87],
+  "/images/partners/socca-austria.webp": [208, 106],
+  "/images/partners/footbao.webp": [293, 49],
+  "/images/partners/summer-cup.webp": [175, 80],
+};
 
 export default function Partners({
   locale,
   content,
 }: {
   locale: string;
-  content: Content;
+  content: SectionContent;
 }) {
+  const { fields, lists } = content;
+
   return (
     <div className="partners">
       <div className="partners-inner">
         <h1 className="partners-title" id="partners-title">
-          {t(content, "partners.title")}
+          {fields.title}
         </h1>
-        <PartnersRail direction={getTextDirection(locale)}>
-          {partners.map(({ name, image, width, height }) => (
-            <div className="partner" key={image}>
-              <Image
-                src={`/images/partners/${image}.webp`}
-                alt={name}
-                width={width}
-                height={height}
-                draggable={false}
-              />
-            </div>
-          ))}
-        </PartnersRail>
+        {lists.items.length > 0 && (
+          <PartnersRail direction={getTextDirection(locale)}>
+            {lists.items.map(({ itemId, name, image }) => {
+              const [width, height] = logoSizes[image] ?? [175, 88];
+
+              return (
+                <div className="partner" key={itemId}>
+                  <Image
+                    src={image}
+                    alt={name}
+                    width={width}
+                    height={height}
+                    draggable={false}
+                  />
+                </div>
+              );
+            })}
+          </PartnersRail>
+        )}
       </div>
     </div>
   );

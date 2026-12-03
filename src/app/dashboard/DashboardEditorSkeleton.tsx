@@ -1,27 +1,16 @@
+import { getSectionDefinition, sectionIds } from "@/lib/landing-sections";
+
 export default function DashboardEditorSkeleton() {
   return (
     <div aria-hidden="true">
-      <div className="dashboard-box">
-        <b>Hero section</b>
-        <div className="dashboard-row">
-          <span className="skeleton dashboard-field-skeleton" />
-          <span className="skeleton dashboard-save-skeleton" />
+      {sectionIds.map((id) => (
+        <div className="dashboard-box" key={id}>
+          <b>{getSectionDefinition(id).label}</b>
+          {id === "hero" && (
+            <span className="skeleton dashboard-section-skeleton" />
+          )}
         </div>
-        <div className="dashboard-row">
-          <span className="skeleton dashboard-field-skeleton dashboard-textarea-skeleton" />
-          <span className="skeleton dashboard-save-skeleton" />
-        </div>
-      </div>
-      <div className="dashboard-box">
-        <b>Events</b>
-        {Array.from({ length: 4 }, (_, index) => (
-          <div className="dashboard-row dashboard-event-row" key={index}>
-            <span className="skeleton dashboard-field-skeleton" />
-            <span className="skeleton dashboard-select-skeleton" />
-            <span className="skeleton dashboard-save-skeleton" />
-          </div>
-        ))}
-      </div>
+      ))}
     </div>
   );
 }

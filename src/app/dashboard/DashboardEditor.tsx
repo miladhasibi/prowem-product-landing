@@ -1,44 +1,27 @@
 "use client";
 
-import type { FieldValues, UseFormReturn } from "react-hook-form";
+import type { UseFormRegisterReturn, UseFormReturn } from "react-hook-form";
 
 import { valibotResolver } from "@hookform/resolvers/valibot";
-import { useRef } from "react";
-import { useForm } from "react-hook-form";
+import { useId, useRef } from "react";
+import { useFieldArray, useForm } from "react-hook-form";
+
+import type {
+  ContentField,
+  ContentList,
+  LandingContent,
+  SectionContent,
+  SectionId,
+} from "@/lib/landing-sections";
 
 import Notice from "@/components/Notice";
+import { getSectionDefinition, sectionIds } from "@/lib/landing-sections";
 
 import type { SaveResult } from "./actions";
-import type { DashboardLanguage, HeroKey } from "./schemas";
+import type { DashboardLanguage } from "./schemas";
 
-import { saveEvent, saveHeroText } from "./actions";
-import { eventFormSchema, eventStatuses, heroTextSchema } from "./schemas";
-
-interface DashboardEvent {
-  id: number;
-  title: string;
-  status: string;
-}
-
-function submitForm<T extends FieldValues>(
-  form: UseFormReturn<T>,
-  save: (values: T) => Promise<SaveResult>,
-  onSaved: () => void,
-) {
-  return form.handleSubmit(async (values) => {
-    const result = await save(values).catch((): SaveResult => ({
-      success: false,
-      message: "Could not reach the server. Try again.",
-    }));
-
-    if (!result.success) {
-      form.setError("root", { type: "server", message: result.message });
-      return;
-    }
-
-    onSaved();
-  });
-}
+import { saveSection } from "./actions";
+import { sectionSchema } from "./schemas";
 
 function FormError({ id, message }: { id?: string; message?: string }) {
   if (!message) return null;
@@ -50,142 +33,219 @@ function FormError({ id, message }: { id?: string; message?: string }) {
   );
 }
 
-function SaveButton({ pending }: { pending: boolean }) {
-  return (
-    <button type="submit" className="dashboard-btn" disabled={pending}>
-      {pending ? "Saving…" : "Save"}
-    </button>
-  );
-}
-
-function HeroTextForm({
-  locale,
-  contentKey,
+function EditorField({
+  field,
+  registration,
   initialValue,
-  onSaved,
+  error,
+  preventPaste,
 }: {
-  locale: DashboardLanguage;
-  contentKey: HeroKey;
+  field: ContentField;
+  registration: UseFormRegisterReturn;
   initialValue: string;
-  onSaved: () => void;
+  error?: string;
+  preventPaste?: boolean;
 }) {
-  const form = useForm({
-    resolver: valibotResolver(heroTextSchema),
-    defaultValues: { value: initialValue },
-  });
-  const {
-    register,
-    formState: { errors, isSubmitting },
-  } = form;
-  const isSubtitle = contentKey === "hero.subtitle";
-  const TextField = isSubtitle ? "textarea" : "input";
-  const errorId = `${contentKey}-error`;
+  const id = useId();
+  const errorId = `${id}-error`;
+  const props = {
+    ...registration,
+    id,
+    defaultValue: initialValue,
+    "aria-invalid": Boolean(error),
+    "aria-describedby": error ? errorId : undefined,
+  };
 
-  return (
-    <form
-      className="dashboard-row"
-      aria-busy={isSubmitting}
-      onSubmit={submitForm(
-        form,
-        ({ value }) => saveHeroText({ key: contentKey, locale, value }),
-        onSaved,
-      )}
-    >
-      <TextField
-        placeholder={isSubtitle ? "Subtitle" : "Title"}
-        defaultValue={initialValue}
-        readOnly={isSubmitting}
-        aria-invalid={Boolean(errors.value)}
-        aria-describedby={errors.value ? errorId : undefined}
-        onPaste={isSubtitle ? undefined : (event) => event.preventDefault()}
-        {...register("value")}
-      />
-      <SaveButton pending={isSubmitting} />
-      <FormError id={errorId} message={errors.value?.message} />
-      <FormError message={errors.root?.message} />
-    </form>
-  );
-}
+  let control;
 
-function EventForm({
-  event,
-  locale,
-  onSaved,
-}: {
-  event: DashboardEvent;
-  locale: DashboardLanguage;
-  onSaved: () => void;
-}) {
-  const { id, title, status } = event;
-  const initialStatus = eventStatuses.some((option) => option === status)
-    ? status
-    : "";
-  const form = useForm({
-    resolver: valibotResolver(eventFormSchema),
-    defaultValues: { title, status: initialStatus },
-  });
-  const {
-    register,
-    formState: { errors, isSubmitting },
-  } = form;
-  const titleErrorId = `event-title-${id}-error`;
-  const statusErrorId = `event-status-${id}-error`;
-
-  return (
-    <form
-      className="dashboard-row dashboard-event-row"
-      aria-busy={isSubmitting}
-      onSubmit={submitForm(
-        form,
-        (values) => saveEvent({ ...values, id, locale }),
-        onSaved,
-      )}
-    >
-      <input
-        type="text"
-        id={`event-title-${id}`}
-        placeholder="Event title"
-        defaultValue={title}
-        readOnly={isSubmitting}
-        aria-invalid={Boolean(errors.title)}
-        aria-describedby={errors.title ? titleErrorId : undefined}
-        {...register("title")}
-      />
-      <select
-        id={`event-status-${id}`}
-        defaultValue={initialStatus}
-        disabled={isSubmitting}
-        aria-invalid={Boolean(errors.status)}
-        aria-describedby={errors.status ? statusErrorId : undefined}
-        {...register("status")}
-      >
-        <option value="" disabled>
-          Choose a status
-        </option>
-        {eventStatuses.map((option) => (
-          <option key={option} value={option}>
-            {option}
+  if (field.options) {
+    control = (
+      <select {...props}>
+        {field.options.map(({ value, label }) => (
+          <option value={value} key={value}>
+            {label}
           </option>
         ))}
       </select>
-      <SaveButton pending={isSubmitting} />
-      <FormError id={titleErrorId} message={errors.title?.message} />
-      <FormError id={statusErrorId} message={errors.status?.message} />
-      <FormError message={errors.root?.message} />
-    </form>
+    );
+  } else if (field.kind === "textarea") {
+    control = <textarea {...props} dir="auto" />;
+  } else {
+    control = (
+      <input
+        {...props}
+        type={field.kind === "date" ? "date" : "text"}
+        dir={field.kind === "image" || field.kind === "link" ? "ltr" : "auto"}
+        inputMode={field.kind === "integer" ? "numeric" : undefined}
+        placeholder={
+          field.kind === "image" ? "/images/… or https://…" : undefined
+        }
+        onPaste={preventPaste ? (event) => event.preventDefault() : undefined}
+      />
+    );
+  }
+
+  return (
+    <div className="dashboard-field">
+      <label htmlFor={id}>{field.label}</label>
+      {control}
+      <FormError id={errorId} message={error} />
+    </div>
+  );
+}
+
+function ListEditor({
+  list,
+  form,
+}: {
+  list: ContentList;
+  form: UseFormReturn<SectionContent>;
+}) {
+  const { control, getFieldState, formState, register } = form;
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: `lists.${list.name}`,
+  });
+
+  return (
+    <fieldset className="dashboard-list">
+      <legend>{list.label}</legend>
+      {fields.map((item, index) => (
+        <fieldset className="dashboard-item" key={item.id}>
+          <legend>
+            {list.itemLabel} {index + 1}
+          </legend>
+          <div className="dashboard-fields">
+            {list.fields.map((field) => {
+              const name = `lists.${list.name}.${index}.${field.name}` as const;
+
+              return (
+                <EditorField
+                  key={field.name}
+                  field={field}
+                  registration={register(name)}
+                  initialValue={item[field.name]}
+                  error={getFieldState(name, formState).error?.message}
+                />
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            className="dashboard-remove"
+            onClick={() => remove(index)}
+          >
+            Remove {list.itemLabel}
+          </button>
+        </fieldset>
+      ))}
+      <button
+        type="button"
+        className="dashboard-add"
+        onClick={() =>
+          append({
+            ...Object.fromEntries(
+              list.fields.map(({ name, defaultValue }) => [
+                name,
+                defaultValue ?? "",
+              ]),
+            ),
+            itemId: crypto.getRandomValues(new Uint32Array(4)).join("-"),
+          })
+        }
+      >
+        Add {list.itemLabel}
+      </button>
+    </fieldset>
+  );
+}
+
+function SectionEditor({
+  id,
+  locale,
+  content,
+  onSaved,
+}: {
+  id: SectionId;
+  locale: DashboardLanguage;
+  content: SectionContent;
+  onSaved: () => void;
+}) {
+  const definition = getSectionDefinition(id);
+  const form = useForm<SectionContent>({
+    resolver: valibotResolver(sectionSchema(id)),
+    defaultValues: content,
+  });
+  const { handleSubmit, register, getFieldState, formState, setError } = form;
+  const { errors, isSubmitting } = formState;
+
+  const submit = handleSubmit(async (values) => {
+    const result = await saveSection(id, locale, values).catch(
+      (): SaveResult => ({
+        success: false,
+        message: "Could not reach the server. Try again.",
+      }),
+    );
+
+    if (!result.success) {
+      setError("root", { type: "server", message: result.message });
+      return;
+    }
+
+    onSaved();
+  });
+
+  return (
+    <details className="dashboard-box dashboard-section" open={id === "hero"}>
+      <summary>{definition.label}</summary>
+      <form
+        aria-label={definition.label}
+        aria-busy={isSubmitting}
+        onSubmit={submit}
+        noValidate
+      >
+        <fieldset className="dashboard-section-fields" disabled={isSubmitting}>
+          {definition.fields.length > 0 && (
+            <div className="dashboard-fields">
+              {definition.fields.map((field) => {
+                const name = `fields.${field.name}` as const;
+
+                return (
+                  <EditorField
+                    key={field.name}
+                    field={field}
+                    registration={register(name)}
+                    initialValue={content.fields[field.name]}
+                    error={getFieldState(name, formState).error?.message}
+                    preventPaste={id === "hero" && field.name === "title"}
+                  />
+                );
+              })}
+            </div>
+          )}
+          {definition.lists.map((list) => (
+            <ListEditor list={list} form={form} key={list.name} />
+          ))}
+          <FormError message={errors.root?.message} />
+          <button
+            type="submit"
+            className="dashboard-btn"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Saving…" : "Save section"}
+          </button>
+        </fieldset>
+      </form>
+    </details>
   );
 }
 
 export default function DashboardEditor({
   locale,
-  initialTitle,
-  initialSubtitle,
-  events,
+  content,
 }: {
   locale: DashboardLanguage;
-  initialTitle: string;
-  initialSubtitle: string;
-  events: DashboardEvent[];
+  content: LandingContent;
 }) {
   const savedNoticeRef = useRef<HTMLDialogElement>(null);
 
@@ -195,33 +255,15 @@ export default function DashboardEditor({
 
   return (
     <>
-      <div className="dashboard-box">
-        <b>Hero section</b>
-        <HeroTextForm
+      {sectionIds.map((id) => (
+        <SectionEditor
+          key={id}
+          id={id}
           locale={locale}
-          contentKey="hero.title"
-          initialValue={initialTitle}
+          content={content[id]}
           onSaved={showSaved}
         />
-        <HeroTextForm
-          locale={locale}
-          contentKey="hero.subtitle"
-          initialValue={initialSubtitle}
-          onSaved={showSaved}
-        />
-      </div>
-
-      <div className="dashboard-box">
-        <b>Events</b>
-        {events.map((event) => (
-          <EventForm
-            key={`${event.id}-${locale}`}
-            event={event}
-            locale={locale}
-            onSaved={showSaved}
-          />
-        ))}
-      </div>
+      ))}
       <Notice dialogRef={savedNoticeRef} message="Saved!" />
     </>
   );

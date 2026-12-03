@@ -1,6 +1,5 @@
-import type { Content } from "@/lib/data";
+import type { SectionContent } from "@/lib/landing-sections";
 
-import { getEvents, t } from "@/lib/data";
 import { getTextDirection } from "@/lib/locale";
 
 import EventCard from "./EventCard";
@@ -50,18 +49,47 @@ export default function Events({
 }: {
   locale: string;
   status?: string | string[];
-  content: Content;
+  content: SectionContent;
 }) {
   const direction = getTextDirection(locale);
   const current = String(status ?? "") || "all";
-  const events = getEvents(locale, current);
+  const { fields, lists } = content;
+  const filterLabels: Record<string, string> = {
+    all: fields.filterAll,
+    live: fields.filterLive,
+    upcoming: fields.filterUpcoming,
+    completed: fields.filterCompleted,
+  };
+  const events = lists.items
+    .filter((event) => current === "all" || current === event.status)
+    .map(
+      ({
+        itemId,
+        title,
+        description,
+        image,
+        status: eventStatus,
+        teams,
+        location,
+        start_date: startDate,
+      }) => ({
+        itemId,
+        title,
+        description,
+        image,
+        status: eventStatus,
+        teams: Number(teams),
+        location,
+        start_date: startDate,
+      }),
+    );
 
   return (
     <div className="events" id="events">
       <div className="events-inner">
         <h5 className="events-title" id="events-title">
-          <span>{t(content, "events.title1")}</span>
-          <span>{t(content, "events.title2")}</span>
+          <span>{fields.title1}</span>
+          <span>{fields.title2}</span>
         </h5>
         <EventsRail
           kind="filters"
@@ -75,27 +103,28 @@ export default function Events({
               className="events-tab"
               active={current === filter}
             >
-              {t(content, `events.filter.${filter}`)}
+              {filterLabels[filter]}
             </EventFilterLink>
           ))}
         </EventsRail>
         <EventFilterLink status="all" className="events-view-all">
-          {t(content, "events.view_all")}{" "}
+          {fields.view_all}{" "}
           <span aria-hidden="true">
             <ArrowLink />
           </span>
         </EventFilterLink>
         <EventsSkeleton />
         {events.length === 0 ? (
-          <p className="events-empty">{t(content, "events.empty")}</p>
+          <p className="events-empty">{fields.empty}</p>
         ) : (
           <EventsRail key={current} kind="cards" direction={direction}>
             {events.map((ev) => (
               <EventCard
-                key={ev.id}
+                key={ev.itemId}
                 event={ev}
-                statusText={content[`events.filter.${ev.status}`] || ev.status}
-                moreText={t(content, "events.more")}
+                statusText={filterLabels[ev.status] || ev.status}
+                moreText={fields.more}
+                notice={fields.notice}
               />
             ))}
           </EventsRail>

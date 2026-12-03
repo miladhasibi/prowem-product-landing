@@ -1,16 +1,15 @@
 import Link from "next/link";
 
-import type { Content } from "@/lib/data";
+import type { SectionContent } from "@/lib/landing-sections";
 
-import { t } from "@/lib/data";
-
-export default function Cta({ content }: { content: Content }) {
-  const title = t(content, "cta.title");
+export default function Cta({ content }: { content: SectionContent }) {
+  const { fields } = content;
+  const { title } = fields;
   const titleLead = "Build, stream";
 
   return (
     <div className="cta" id="get-started">
-      <h3 className="cta-eyebrow">{t(content, "cta.eyebrow")}</h3>
+      <h3 className="cta-eyebrow">{fields.eyebrow}</h3>
       <h1 className="cta-title">
         {title.startsWith(`${titleLead} `) ? (
           <>
@@ -23,13 +22,13 @@ export default function Cta({ content }: { content: Content }) {
           title
         )}
       </h1>
-      <p className="cta-text">{t(content, "cta.text")}</p>
+      <p className="cta-text">{fields.text}</p>
       <Link
-        href="/dashboard"
+        href={fields.href}
         prefetch={false}
         className="btn-orange cta-button"
       >
-        {t(content, "cta.button")}
+        {fields.button}
       </Link>
     </div>
   );

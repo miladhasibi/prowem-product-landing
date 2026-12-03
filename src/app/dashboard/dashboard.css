@@ -67,18 +67,86 @@ body {
   width: var(--dashboard-select-width);
 }
 
-.dashboard-row {
+.dashboard-section > summary {
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dashboard-section > form {
+  margin-block-start: 18px;
+}
+
+.dashboard-section-fields {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--dashboard-save-width);
-  align-items: start;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: 20px;
+}
+
+.dashboard-section-fields > .dashboard-btn {
+  justify-self: start;
+}
+
+.dashboard-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 12px;
+}
+
+.dashboard-field {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+.dashboard-field > label,
+.dashboard-list > legend {
+  font-weight: 600;
+}
+
+.dashboard-field:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+.dashboard :is(.dashboard-list, .dashboard-item) {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 10px;
+}
+
+.dashboard-item {
+  background: #f7f9fc;
+  text-transform: none;
+}
+
+.dashboard-item > legend {
+  padding-inline: 5px;
+  text-transform: capitalize;
+}
+
+.dashboard-item + .dashboard-item {
   margin-block-start: 12px;
 }
 
-.dashboard-event-row {
-  grid-template-columns: minmax(0, 1fr) var(--dashboard-select-width) var(
-      --dashboard-save-width
-    );
+.dashboard :is(.dashboard-add, .dashboard-remove) {
+  margin-block-start: 12px;
+  padding: 6px 12px;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--dashboard-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.dashboard .dashboard-remove {
+  color: #b42318;
 }
 
 .dashboard :is(input, select, textarea) {
@@ -129,7 +197,6 @@ body {
 }
 
 .dashboard-error {
-  grid-column: 1 / -1;
   margin: 0;
   color: #b42318;
   font-size: 14px;
@@ -142,8 +209,9 @@ body {
   background: #e9eef6;
 }
 
-.dashboard .dashboard-textarea-skeleton {
-  height: 112px;
+.dashboard .dashboard-section-skeleton {
+  height: 100px;
+  margin-block-start: 12px;
 }
 
 .dashboard .notice {
@@ -173,16 +241,6 @@ body {
 
 .dashboard .notice-confirm {
   min-width: var(--dashboard-save-width);
-}
-
-@media (max-width: 767px) {
-  .dashboard-event-row {
-    grid-template-columns: minmax(0, 1fr) var(--dashboard-save-width);
-  }
-
-  .dashboard-event-row :is(input, .dashboard-field-skeleton) {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

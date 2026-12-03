@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 export default function FaqAccordion({
   items,
 }: {
-  items: { number: number; question: string; answer: string }[];
+  items: { itemId: string; number: number; question: string; answer: string }[];
 }) {
   const searchParams = useSearchParams();
   const openQuestion = Number(searchParams.getAll("faq").join(","));
@@ -25,18 +25,20 @@ export default function FaqAccordion({
 
   return (
     <div className="faq-list">
-      {items.map(({ number, question, answer }) => {
+      {items.map(({ itemId, number, question, answer }) => {
         const isOpen = openQuestion === number;
 
         return (
-          <div className="faq-item" key={number}>
+          <div className="faq-item" key={itemId}>
             <button
               type="button"
               className="faq-q"
               aria-expanded={isOpen}
               onClick={() => toggleQuestion(number)}
             >
-              <span className="faq-number">0{number}</span>
+              <span className="faq-number">
+                {String(number).padStart(2, "0")}
+              </span>
               <span>{question}</span>
               <span className="faq-sign" />
             </button>

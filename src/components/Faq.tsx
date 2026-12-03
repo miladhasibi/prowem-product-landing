@@ -1,25 +1,25 @@
-import type { Content } from "@/lib/data";
-
-import { t } from "@/lib/data";
+import type { SectionContent } from "@/lib/landing-sections";
 
 import FaqAccordion from "./FaqAccordion";
 
-export default function Faq({ content }: { content: Content }) {
-  const items = [1, 2, 3].map((number) => ({
-    number,
-    question: t(content, `faq.${number}.q`),
-    answer: t(content, `faq.${number}.a`),
+export default function Faq({ content }: { content: SectionContent }) {
+  const { fields, lists } = content;
+  const items = lists.items.map(({ itemId, question, answer }, index) => ({
+    itemId,
+    number: index + 1,
+    question,
+    answer,
   }));
 
   return (
     <div className="faq" id="faq">
       <div className="faq-inner">
         <div className="faq-heading">
-          <h6 className="faq-eyebrow">{t(content, "faq.eyebrow")}</h6>
+          <h6 className="faq-eyebrow">{fields.eyebrow}</h6>
           <h1 className="faq-title" id="title">
-            {t(content, "faq.title")}
+            {fields.title}
           </h1>
-          <p className="faq-intro">{t(content, "faq.text")}</p>
+          <p className="faq-intro">{fields.text}</p>
         </div>
         <FaqAccordion items={items} />
       </div>

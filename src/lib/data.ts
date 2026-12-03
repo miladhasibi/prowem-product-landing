@@ -4,8 +4,10 @@ import { openDb } from "./db";
 
 export type Content = Record<string, string>;
 
-export function getContent(locale: string): Content {
-  const db = openDb();
+type Connection = ReturnType<typeof openDb>;
+
+export function getContent(locale: string, connection?: Connection): Content {
+  const db = connection ?? openDb();
 
   try {
     const rows = db
@@ -16,7 +18,7 @@ export function getContent(locale: string): Content {
 
     return Object.fromEntries(rows.map(({ key, value }) => [key, value]));
   } finally {
-    db.close();
+    if (!connection) db.close();
   }
 }
 
@@ -38,8 +40,12 @@ export interface EventData {
 type EventRow = Omit<EventData, "description" | "title"> &
   Partial<Record<`desc_${string}` | `title_${string}`, string>>;
 
-export function getEvents(locale: string, status = "all"): EventData[] {
-  const db = openDb();
+export function getEvents(
+  locale: string,
+  status = "all",
+  connection?: Connection,
+): EventData[] {
+  const db = connection ?? openDb();
 
   try {
     const rows = db
@@ -59,6 +65,6 @@ export function getEvents(locale: string, status = "all"): EventData[] {
       start_date: row.start_date,
     }));
   } finally {
-    db.close();
+    if (!connection) db.close();
   }
 }

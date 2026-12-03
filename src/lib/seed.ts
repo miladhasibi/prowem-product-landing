@@ -6,7 +6,8 @@ export function seed(db: any) {
   db.exec(
     "CREATE TABLE IF NOT EXISTS translations (key TEXT, locale TEXT, value TEXT);" +
       "CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT, status TEXT, image TEXT, teams INTEGER, location TEXT, start_date TEXT, title_en TEXT, title_de TEXT, title_ar TEXT, desc_en TEXT, desc_de TEXT, desc_ar TEXT);" +
-      "CREATE TABLE IF NOT EXISTS settings (key TEXT, value TEXT);",
+      "CREATE TABLE IF NOT EXISTS settings (key TEXT, value TEXT);" +
+      "CREATE TABLE IF NOT EXISTS landing_lists (locale TEXT NOT NULL, name TEXT NOT NULL, items TEXT NOT NULL, PRIMARY KEY (locale, name));",
   );
 
   const count = db.prepare("SELECT COUNT(*) as c FROM translations").get();

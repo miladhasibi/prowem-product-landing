@@ -1,34 +1,35 @@
 import Image from "next/image";
 
-export default function Paperwork() {
+import type { SectionContent } from "@/lib/landing-sections";
+
+export default function Paperwork({ content }: { content: SectionContent }) {
+  const { fields } = content;
+
   return (
     <div className="paperwork" id="lifecycle">
       <h1 className="paperwork-title" id="title">
-        <span>NO MORE PAPERWORK</span>
-        <span className="paperwork-title-accent" dir="ltr">
+        <span>{fields.title1}</span>
+        <span className="paperwork-title-accent" dir="auto">
           <span className="paperwork-quote" aria-hidden="true">
             «
           </span>
-          TIME FOR PROWEM
+          {fields.title2}
           <span className="paperwork-quote" aria-hidden="true">
             »
           </span>
         </span>
       </h1>
-      <p className="paperwork-intro">
-        From late-night Excel chaos to a fully automated matchday with one
-        click.
-      </p>
+      <p className="paperwork-intro">{fields.subtitle}</p>
       <div className="paperwork-row">
         <div className="paperwork-item paperwork-item-before">
           <Image
-            src="/images/without-prowem.png"
+            src={fields.beforeImage}
             alt=""
             width={1441}
             height={961}
             loading="eager"
           />
-          <b className="paperwork-label">WITHOUT PROWEM</b>
+          <b className="paperwork-label">{fields.without}</b>
         </div>
         <svg
           className="paperwork-arrow"
@@ -44,13 +45,13 @@ export default function Paperwork() {
         </svg>
         <div className="paperwork-item paperwork-item-after">
           <Image
-            src="/images/with-prowem.png"
+            src={fields.afterImage}
             alt=""
             width={1528}
             height={1013}
             loading="eager"
           />
-          <b className="paperwork-label">WITH PROWEM</b>
+          <b className="paperwork-label">{fields.with}</b>
         </div>
       </div>
     </div>

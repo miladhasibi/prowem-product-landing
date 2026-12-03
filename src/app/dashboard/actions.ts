@@ -3,109 +3,54 @@
 import { refresh } from "next/cache";
 import * as v from "valibot";
 
-import { openDb } from "@/lib/db";
+import { writeLandingSection } from "@/lib/landing-data";
+import { sectionIds } from "@/lib/landing-sections";
 import { audit } from "@/lib/telemetry/audit";
 
-import {
-  eventFormSchema,
-  heroKeySchema,
-  heroTextSchema,
-  localeSchema,
-} from "./schemas";
+import { localeSchema, sectionSchema } from "./schemas";
 
 export type SaveResult =
   { success: false; message: string } | { success: true };
 
-const heroEditSchema = v.object(
-  { ...heroTextSchema.entries, key: heroKeySchema, locale: localeSchema },
-  "The text form is invalid.",
-);
+const contextSchema = v.object({
+  id: v.picklist(sectionIds, "Choose a valid section."),
+  locale: localeSchema,
+});
 
-const eventEditSchema = v.object(
-  {
-    ...eventFormSchema.entries,
-    id: v.pipe(
-      v.number("Invalid event."),
-      v.safeInteger("Invalid event."),
-      v.minValue(1, "Invalid event."),
-    ),
-    locale: localeSchema,
-  },
-  "The event form is invalid.",
-);
+export async function saveSection(
+  id: unknown,
+  locale: unknown,
+  input: unknown,
+): Promise<SaveResult> {
+  const context = v.safeParse(contextSchema, { id, locale });
 
-const eventTitleColumns = {
-  en: "title_en",
-  de: "title_de",
-  ar: "title_ar",
-};
-
-function updateRow(sql: string, ...parameters: (number | string)[]) {
-  const db = openDb();
-
-  try {
-    return db.prepare(sql).run(...parameters).changes > 0;
-  } finally {
-    db.close();
+  if (!context.success) {
+    return { success: false, message: context.issues[0].message };
   }
-}
 
-export async function saveHeroText(input: unknown): Promise<SaveResult> {
-  const parsed = await v.safeParseAsync(heroEditSchema, input);
+  const parsed = await v.safeParseAsync(
+    sectionSchema(context.output.id),
+    input,
+  );
 
   if (!parsed.success) {
     return { success: false, message: parsed.issues[0].message };
   }
 
-  const { key, locale, value } = parsed.output;
-
   try {
-    const updated = updateRow(
-      "UPDATE translations SET value = ? WHERE key = ? AND locale = ?",
-      value,
-      key,
-      locale,
+    const { id: section, locale: language } = context.output;
+    writeLandingSection(language, section, parsed.output);
+    audit(
+      section === "events" ? "event.update" : "content.update",
+      `${section}@${language}`,
     );
-
-    if (!updated) {
-      return { success: false, message: "This text is no longer available." };
-    }
-
-    audit("content.update", `${key}@${locale}`);
     refresh();
     return { success: true };
   } catch (error) {
-    console.error("Could not save dashboard text", error);
-    return { success: false, message: "Could not save this text. Try again." };
-  }
-}
-
-export async function saveEvent(input: unknown): Promise<SaveResult> {
-  const parsed = await v.safeParseAsync(eventEditSchema, input);
-
-  if (!parsed.success) {
-    return { success: false, message: parsed.issues[0].message };
-  }
-
-  const { id, locale, status, title } = parsed.output;
-
-  try {
-    const updated = updateRow(
-      `UPDATE events SET ${eventTitleColumns[locale]} = ?, status = ? WHERE id = ?`,
-      title,
-      status,
-      id,
-    );
-
-    if (!updated) {
-      return { success: false, message: "This event is no longer available." };
-    }
-
-    audit("event.update", `#${id}`);
-    refresh();
-    return { success: true };
-  } catch (error) {
-    console.error("Could not save dashboard event", error);
-    return { success: false, message: "Could not save this event. Try again." };
+    console.error("Could not save dashboard section", error);
+    return {
+      success: false,
+      message: "Could not save this section. Try again.",
+    };
   }
 }

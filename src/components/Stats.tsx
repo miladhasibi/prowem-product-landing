@@ -1,20 +1,19 @@
-import type { Content } from "@/lib/data";
+import type { SectionContent } from "@/lib/landing-sections";
 
-import { t } from "@/lib/data";
+export default function Stats({ content }: { content: SectionContent }) {
+  const { items } = content.lists;
 
-export default function Stats({ content }: { content: Content }) {
+  if (items.length === 0) return null;
+
   return (
     <div className="stats">
-      {[1, 2, 3, 4].map((n) => (
-        <div className="stat" key={n}>
+      {items.map(({ itemId, value, label }) => (
+        <div className="stat" key={itemId}>
           <div className="stat-value">
-            <bdi dir="ltr">{t(content, `stats.${n}.value`)}</bdi>
+            <bdi dir="ltr">{value}</bdi>
           </div>
           <div className="stat-label">
-            {t(content, `stats.${n}.label`).replace(
-              / (During Beta|Sports Ecosystem)$/,
-              "\n$1",
-            )}
+            {label.replace(/ (During Beta|Sports Ecosystem)$/, "\n$1")}
           </div>
         </div>
       ))}
