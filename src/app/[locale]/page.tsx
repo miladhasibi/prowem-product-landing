@@ -9,6 +9,7 @@ import Paperwork from "@/components/Paperwork";
 import Partners from "@/components/Partners";
 import Services from "@/components/Services";
 import Stats from "@/components/Stats";
+import { getTextDirection } from "@/lib/locale";
 
 export default async function Page(props: any) {
   const params = await props.params;
@@ -16,7 +17,7 @@ export default async function Page(props: any) {
   const locale = params.locale;
 
   return (
-    <div id="wrapper">
+    <div id="wrapper" lang={locale} dir={getTextDirection(locale)}>
       <Header locale={locale} menu={searchParams.menu} />
       <Hero locale={locale} />
       <Partners locale={locale} />

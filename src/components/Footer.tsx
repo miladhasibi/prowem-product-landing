@@ -57,15 +57,21 @@ export default function Footer({ locale }: any) {
           <div>
             <p className="footer-label">Contact us</p>
             <div className="footer-links">
-              <a href="tel:+19809712419">+1 980 971-24-19</a>
-              <a href="mailto:hello@logoipsum.com">hello@logoipsum.com</a>
+              <a dir="ltr" href="tel:+19809712419">
+                +1 980 971-24-19
+              </a>
+              <a dir="ltr" href="mailto:hello@logoipsum.com">
+                hello@logoipsum.com
+              </a>
             </div>
           </div>
           <div>
             <p className="footer-label">Find us</p>
             <div className="footer-links">
-              <span>1901 Thornridge Cir. Shiloh, Hawaii 81063</span>
-              <span className="footer-hours">Everyday from 10 am to 8 pm</span>
+              <span dir="ltr">1901 Thornridge Cir. Shiloh, Hawaii 81063</span>
+              <span className="footer-hours" dir="ltr">
+                Everyday from 10 am to 8 pm
+              </span>
             </div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { openDb } from "@/lib/db";
+import { getTextDirection } from "@/lib/locale";
 
 import type { EventCardEvent } from "./EventCard";
 
@@ -19,6 +20,7 @@ export default async function Events({
   locale: string;
   status?: string | string[];
 }) {
+  const direction = getTextDirection(locale);
   const db = openDb();
   const rows = db
     .prepare<[], { key: string; value: string }>(
@@ -67,6 +69,7 @@ export default async function Events({
         </h5>
         <EventsRail
           kind="filters"
+          direction={direction}
           startIndex={Math.max(0, filters.indexOf(current))}
         >
           {filters.map((filter) => (
@@ -89,7 +92,7 @@ export default async function Events({
         {events.length === 0 ? (
           <p className="events-empty">{text("events.empty")}</p>
         ) : (
-          <EventsRail kind="cards">
+          <EventsRail kind="cards" direction={direction}>
             {events.map((ev) => (
               <EventCard
                 key={ev.id}

@@ -4,6 +4,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 
 import { t, useContent } from "@/lib/api";
+import { getTextDirection } from "@/lib/locale";
 
 const partners = [
   { name: "Winter Cup", image: "winter-cup", width: 173, height: 87 },
@@ -14,8 +15,10 @@ const partners = [
 
 export default function Partners({ locale }: any) {
   const content = useContent(locale);
+  const direction = getTextDirection(locale);
   const [viewportRef, carousel] = useEmblaCarousel({
     align: "start",
+    direction,
     breakpoints: { "(min-width: 768px)": { active: false } },
   });
 
@@ -36,10 +39,13 @@ export default function Partners({ locale }: any) {
           aria-labelledby="partners-title"
           tabIndex={0}
           onKeyDown={(event) => {
-            if (event.key === "ArrowRight" && carousel?.canScrollNext()) {
+            const nextKey = direction === "rtl" ? "ArrowLeft" : "ArrowRight";
+            const prevKey = direction === "rtl" ? "ArrowRight" : "ArrowLeft";
+
+            if (event.key === nextKey && carousel?.canScrollNext()) {
               event.preventDefault();
               carousel.scrollNext();
-            } else if (event.key === "ArrowLeft" && carousel?.canScrollPrev()) {
+            } else if (event.key === prevKey && carousel?.canScrollPrev()) {
               event.preventDefault();
               carousel.scrollPrev();
             }

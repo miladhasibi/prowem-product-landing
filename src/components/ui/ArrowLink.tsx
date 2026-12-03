@@ -1,6 +1,7 @@
 function ArrowLink() {
   return (
     <svg
+      className="inline-arrow"
       width="16"
       height="12"
       viewBox="0 0 16 12"
@@ -9,18 +10,18 @@ function ArrowLink() {
     >
       <path
         d="M9.8584 0.75L14.9167 5.80833L9.8584 10.8667"
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         stroke="currentColor"
       />
       <path
         d="M0.75 5.80811H14.775"
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="1.5"
+        strokeMiterlimit="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         stroke="currentColor"
       />
     </svg>

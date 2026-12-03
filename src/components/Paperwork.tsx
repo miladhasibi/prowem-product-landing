@@ -7,7 +7,7 @@ export default function Paperwork() {
     <div className="paperwork" id="lifecycle">
       <h1 className="paperwork-title" id="title">
         <span>NO MORE PAPERWORK</span>
-        <span className="paperwork-title-accent">
+        <span className="paperwork-title-accent" dir="ltr">
           <span className="paperwork-quote" aria-hidden="true">
             «
           </span>

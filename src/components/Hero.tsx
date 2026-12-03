@@ -104,6 +104,7 @@ export default function Hero({ locale }: { locale: string }) {
               <a className="hero-primary" href="#events">
                 {t(content, "hero.cta_primary")}
                 <svg
+                  className="inline-arrow"
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -133,7 +134,7 @@ export default function Hero({ locale }: { locale: string }) {
         >
           <span aria-hidden="true" />
         </button>
-        <span className="hero-slide-count" aria-live="polite">
+        <span className="hero-slide-count" dir="ltr" aria-live="polite">
           <span>{String(slide + 1).padStart(2, "0")}</span>
           {" /"}
           {String(slides.length).padStart(2, "0")}

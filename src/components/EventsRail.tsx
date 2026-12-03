@@ -5,15 +5,18 @@ import { useEffect, useState, type ReactNode } from "react";
 
 export default function EventsRail({
   kind,
+  direction,
   startIndex = 0,
   children,
 }: {
   kind: "filters" | "cards";
+  direction: "ltr" | "rtl";
   startIndex?: number;
   children: ReactNode;
 }) {
   const [viewportRef, carousel] = useEmblaCarousel({
     align: "start",
+    direction,
     startIndex,
     watchDrag: (api) => api.scrollSnapList().length > 1,
   });
@@ -42,10 +45,13 @@ export default function EventsRail({
       tabIndex={scrollable ? 0 : undefined}
       data-scrollable={scrollable}
       onKeyDown={(event) => {
-        if (event.key === "ArrowRight" && carousel?.canScrollNext()) {
+        const nextKey = direction === "rtl" ? "ArrowLeft" : "ArrowRight";
+        const prevKey = direction === "rtl" ? "ArrowRight" : "ArrowLeft";
+
+        if (event.key === nextKey && carousel?.canScrollNext()) {
           event.preventDefault();
           carousel.scrollNext();
-        } else if (event.key === "ArrowLeft" && carousel?.canScrollPrev()) {
+        } else if (event.key === prevKey && carousel?.canScrollPrev()) {
           event.preventDefault();
           carousel.scrollPrev();
         }
