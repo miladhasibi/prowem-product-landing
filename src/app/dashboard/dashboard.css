@@ -119,6 +119,22 @@ body {
   background: #1e40af;
 }
 
+.dashboard-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.dashboard :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.dashboard-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #b42318;
+  font-size: 14px;
+}
+
 .dashboard .skeleton {
   display: block;
   height: var(--dashboard-control-height);
