@@ -136,7 +136,9 @@ export default function Services({ locale }: any) {
                           <div
                             className="service-preview-progress-fill"
                             style={{
-                              animationPlayState: isPaused ? "paused" : "running",
+                              animationPlayState: isPaused
+                                ? "paused"
+                                : "running",
                             }}
                             onAnimationEnd={() =>
                               setActiveService((active) =>
