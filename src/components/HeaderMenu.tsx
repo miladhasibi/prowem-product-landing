@@ -1,6 +1,7 @@
 "use client";
 
 import type { KeyboardEvent, MouseEvent, ReactNode } from "react";
+
 import { useRef, useState } from "react";
 
 export default function HeaderMenu({
@@ -22,6 +23,7 @@ export default function HeaderMenu({
 
   function closeOnNavigation(event: MouseEvent<HTMLDivElement>) {
     const link = (event.target as Element).closest("a");
+
     if (link) {
       link.closest("details")?.removeAttribute("open");
       setIsOpen(false);
