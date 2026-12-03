@@ -14,10 +14,14 @@ export default function HeaderMenu({
   const [isOpen, setIsOpen] = useState(initiallyOpen);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
+  function closeMenu() {
+    setIsOpen(false);
+    toggleRef.current?.focus();
+  }
+
   function closeOnEscape(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Escape" && isOpen) {
-      setIsOpen(false);
-      toggleRef.current?.focus();
+      closeMenu();
     }
   }
 
@@ -31,7 +35,7 @@ export default function HeaderMenu({
   }
 
   return (
-    <div className="header-menu" onKeyDown={closeOnEscape}>
+    <div className="header-menu" data-open={isOpen} onKeyDown={closeOnEscape}>
       <button
         ref={toggleRef}
         type="button"
@@ -43,12 +47,20 @@ export default function HeaderMenu({
       >
         <span aria-hidden="true" />
       </button>
+      <div className="header-backdrop" aria-hidden="true" onClick={closeMenu} />
       <div
         id="header-panel"
         className="header-panel"
-        data-open={isOpen}
         onClick={closeOnNavigation}
       >
+        <button
+          type="button"
+          className="header-close"
+          aria-label="Close menu"
+          onClick={closeMenu}
+        >
+          <span aria-hidden="true" />
+        </button>
         {children}
       </div>
     </div>
