@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { getEvents } from "@/lib/data";
 import { openDb } from "@/lib/db";
 import { audit } from "@/lib/telemetry/audit";
 
@@ -21,23 +22,7 @@ export async function GET(request: Request) {
   try {
     // wait a bit so the db is ready (fixes random empty page)
     await sleep(350);
-    const db = openDb();
-    let sql = "SELECT * FROM events";
-
-    if (status !== "all") {
-      sql = `${sql} WHERE status = '${status}'`;
-    }
-
-    const rows: any = db.prepare(sql).all();
-    db.close();
-
-    const data = [];
-
-    for (const row of rows) {
-      row.title = row[`title_${locale}`];
-      row.description = row[`desc_${locale}`];
-      data.push(row);
-    }
+    const data = getEvents(locale, status);
 
     console.log(
       `[api] GET /api/events locale=${locale} status=${status} ${

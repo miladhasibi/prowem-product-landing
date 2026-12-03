@@ -3,12 +3,11 @@ import "server-only";
 import type {
   ContentItem,
   LandingContent,
-  ListItem,
   SectionContent,
   SectionId,
 } from "./landing-sections";
 
-import { getContent, getEvents } from "./data";
+import { getContent, getEvents, getLandingLists } from "./data";
 import { openDb } from "./db";
 import {
   getSectionDefinition,
@@ -120,33 +119,33 @@ function initialLists(readText: (key: string) => string) {
   ]);
 }
 
-function readLandingData(locale: string) {
+function readLandingData(locale: string, eventStatus: string) {
   const db = openDb();
 
   try {
     return db.transaction(() => {
       const translations: Partial<ContentItem> = getContent(locale, db);
-      const rows = db
-        .prepare<[string], { name: string; items: string }>(
-          "SELECT name, items FROM landing_lists WHERE locale = ?",
-        )
-        .all(locale);
-      const savedLists = new Map(
-        rows.map(({ name, items }) => [name, JSON.parse(items) as ListItem[]]),
-      );
-      const legacyEvents = savedLists.has("events.items")
-        ? null
-        : getEvents(locale, "all", db);
+      const savedLists = getLandingLists(locale, db);
+      const events = getEvents(locale, eventStatus, {
+        connection: db,
+        savedLists,
+      });
 
-      return { translations, savedLists, legacyEvents };
+      return { translations, savedLists, events };
     })();
   } finally {
     db.close();
   }
 }
 
-export function getLandingContent(locale: string): LandingContent {
-  const { translations, savedLists, legacyEvents } = readLandingData(locale);
+export function getLandingContent(
+  locale: string,
+  eventStatus = "all",
+): LandingContent {
+  const { translations, savedLists, events } = readLandingData(
+    locale,
+    eventStatus,
+  );
   const seedTexts: Partial<Record<string, Partial<ContentItem>>> = texts;
 
   function readText(key: string) {
@@ -157,21 +156,19 @@ export function getLandingContent(locale: string): LandingContent {
 
   const defaults = initialLists(readText);
 
-  if (legacyEvents) {
-    defaults.set(
-      "events.items",
-      legacyEvents.map((event) => ({
-        itemId: `event-${event.id}`,
-        title: event.title,
-        description: event.description,
-        start_date: event.start_date,
-        status: event.status,
-        location: event.location,
-        image: event.image,
-        teams: String(event.teams),
-      })),
-    );
-  }
+  savedLists.set(
+    "events.items",
+    events.map((event) => ({
+      itemId: typeof event.id === "number" ? `event-${event.id}` : event.id,
+      title: event.title ?? "",
+      description: event.description ?? "",
+      start_date: event.start_date,
+      status: event.status,
+      location: event.location,
+      image: event.image,
+      teams: String(event.teams),
+    })),
+  );
 
   const legacyCta = readText("nav.cta");
   const headerCta =

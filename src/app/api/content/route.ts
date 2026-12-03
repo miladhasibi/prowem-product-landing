@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { getTranslations } from "@/lib/data";
 import { openDb } from "@/lib/db";
 import { audit } from "@/lib/telemetry/audit";
 
@@ -18,20 +19,7 @@ export async function GET(request: Request) {
   try {
     // wait a bit so the db is ready (fixes random empty page)
     await sleep(350);
-    const db = openDb();
-    const rows = db
-      .prepare<[], { locale: string; key: string; value: string }>(
-        "SELECT * FROM translations",
-      )
-      .all();
-    db.close();
-
-    const data: Partial<Record<string, Record<string, string>>> = {};
-
-    for (const { locale: rowLocale, key, value } of rows) {
-      data[rowLocale] ??= {};
-      data[rowLocale][key] = value;
-    }
+    const data = getTranslations();
 
     console.log(
       `[api] GET /api/content locale=${String(locale)} ${Date.now() - start}ms`,
@@ -39,7 +27,7 @@ export async function GET(request: Request) {
     const response = NextResponse.json({
       success: true,
       locale,
-      data: JSON.parse(JSON.stringify(data)),
+      data,
     });
     // remember the language of the visitor
     response.headers.set(

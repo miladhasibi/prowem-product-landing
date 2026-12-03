@@ -16,7 +16,8 @@ export default async function Page(props: any) {
   const params = await props.params;
   const searchParams = await props.searchParams;
   const locale = params.locale;
-  const content = getLandingContent(locale);
+  const eventStatus = String(searchParams.status ?? "") || "all";
+  const content = getLandingContent(locale, eventStatus);
 
   return (
     <div id="wrapper" lang={locale} dir={getTextDirection(locale)}>
@@ -29,11 +30,7 @@ export default async function Page(props: any) {
       <Partners locale={locale} content={content.partners} />
       <Services content={content.services} />
       <Paperwork content={content.paperwork} />
-      <Events
-        locale={locale}
-        status={searchParams.status}
-        content={content.events}
-      />
+      <Events locale={locale} status={eventStatus} content={content.events} />
       <Organized content={content.organized} />
       <Stats content={content.stats} />
       <Cta content={content.cta} />

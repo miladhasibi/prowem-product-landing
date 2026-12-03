@@ -44,15 +44,14 @@ function EventsSkeleton() {
 
 export default function Events({
   locale,
-  status,
+  status: current,
   content,
 }: {
   locale: string;
-  status?: string | string[];
+  status: string;
   content: SectionContent;
 }) {
   const direction = getTextDirection(locale);
-  const current = String(status ?? "") || "all";
   const { fields, lists } = content;
   const filterLabels: Record<string, string> = {
     all: fields.filterAll,
@@ -60,29 +59,27 @@ export default function Events({
     upcoming: fields.filterUpcoming,
     completed: fields.filterCompleted,
   };
-  const events = lists.items
-    .filter((event) => current === "all" || current === event.status)
-    .map(
-      ({
-        itemId,
-        title,
-        description,
-        image,
-        status: eventStatus,
-        teams,
-        location,
-        start_date: startDate,
-      }) => ({
-        itemId,
-        title,
-        description,
-        image,
-        status: eventStatus,
-        teams: Number(teams),
-        location,
-        start_date: startDate,
-      }),
-    );
+  const events = lists.items.map(
+    ({
+      itemId,
+      title,
+      description,
+      image,
+      status: eventStatus,
+      teams,
+      location,
+      start_date: startDate,
+    }) => ({
+      itemId,
+      title,
+      description,
+      image,
+      status: eventStatus,
+      teams: Number(teams),
+      location,
+      start_date: startDate,
+    }),
+  );
 
   return (
     <div className="events" id="events">
