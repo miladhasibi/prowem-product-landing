@@ -36,13 +36,9 @@ export default function PartnersRail({
         }
       }}
     >
-      <div
-        className="partners-list"
-        role="group"
-        aria-labelledby="partners-title"
-      >
+      <ul className="partners-list" aria-labelledby="partners-title">
         {children}
-      </div>
+      </ul>
     </div>
   );
 }

@@ -23,18 +23,18 @@ export default function Partners({
   const { fields, lists } = content;
 
   return (
-    <div className="partners">
+    <section className="partners" aria-labelledby="partners-title">
       <div className="partners-inner">
-        <h1 className="partners-title" id="partners-title">
+        <h2 className="partners-title" id="partners-title">
           {fields.title}
-        </h1>
+        </h2>
         {lists.items.length > 0 && (
           <PartnersRail direction={getTextDirection(locale)}>
             {lists.items.map(({ itemId, name, image }) => {
               const [width, height] = logoSizes[image] ?? [175, 88];
 
               return (
-                <div className="partner" key={itemId}>
+                <li className="partner" key={itemId}>
                   <Image
                     src={image}
                     alt={name}
@@ -42,12 +42,12 @@ export default function Partners({
                     height={height}
                     draggable={false}
                   />
-                </div>
+                </li>
               );
             })}
           </PartnersRail>
         )}
       </div>
-    </div>
+    </section>
   );
 }

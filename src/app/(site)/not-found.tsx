@@ -6,13 +6,13 @@ const F = "BTQZKLKe8qTfQEQqffg=";
 
 export default function NotFound() {
   return (
-    <div className="notfound">
+    <main className="notfound">
       <h1>404</h1>
       <p>This page could not be found.</p>
       <Link href="/en" prefetch={false}>
         Go back home
       </Link>
       <p className="notfound-ref">{tag(F)}</p>
-    </div>
+    </main>
   );
 }

@@ -13,13 +13,13 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     <RootLayout>
       <div className="dashboard">
         <div className="dashboard-inner">
-          <div className="dashboard-header">
+          <header className="dashboard-header">
             <Link className="dashboard-back" href="/en" prefetch={false}>
               Back to site
             </Link>
-            <div className="dashboard-title">Dashboard</div>
-          </div>
-          {children}
+            <h1 className="dashboard-title">Dashboard</h1>
+          </header>
+          <main>{children}</main>
         </div>
       </div>
     </RootLayout>

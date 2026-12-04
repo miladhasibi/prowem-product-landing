@@ -12,17 +12,17 @@ export default function Faq({ content }: { content: SectionContent }) {
   }));
 
   return (
-    <div className="faq" id="faq">
+    <section className="faq" id="faq" aria-labelledby="faq-title">
       <div className="faq-inner">
         <div className="faq-heading">
-          <h6 className="faq-eyebrow">{fields.eyebrow}</h6>
-          <h1 className="faq-title" id="title">
+          <p className="faq-eyebrow">{fields.eyebrow}</p>
+          <h2 className="faq-title" id="faq-title">
             {fields.title}
-          </h1>
+          </h2>
           <p className="faq-intro">{fields.text}</p>
         </div>
         <FaqAccordion items={items} />
       </div>
-    </div>
+    </section>
   );
 }

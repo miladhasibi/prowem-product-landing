@@ -35,8 +35,8 @@ export default function Organized({ content }: { content: SectionContent }) {
   const { fields, lists } = content;
 
   return (
-    <div className="organized">
-      <h1 className="organized-title" id="title">
+    <section className="organized" aria-labelledby="organized-title">
+      <h2 className="organized-title" id="organized-title">
         {fields.title1}{" "}
         <span className="organized-title-line">
           <span className="organized-title-marks" aria-hidden="true">
@@ -47,17 +47,17 @@ export default function Organized({ content }: { content: SectionContent }) {
             ×××
           </span>
         </span>
-      </h1>
+      </h2>
       <p className="organized-intro">{fields.subtitle}</p>
       <div className="organized-cards">
         {lists.items.map(({ itemId, icon, title, description }) => (
-          <div className="organized-card" key={itemId}>
+          <article className="organized-card" key={itemId}>
             <CardIcon icon={icon} />
             <div>
-              <h2>{title}</h2>
+              <h3>{title}</h3>
               <p>{description}</p>
             </div>
-          </div>
+          </article>
         ))}
       </div>
       <NoticeButton
@@ -69,6 +69,6 @@ export default function Organized({ content }: { content: SectionContent }) {
           <ArrowLink />
         </span>
       </NoticeButton>
-    </div>
+    </section>
   );
 }

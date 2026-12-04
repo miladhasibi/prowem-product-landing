@@ -17,7 +17,7 @@ export default function HeroCarousel({
   slides: ListItem[];
 }) {
   const [slide, setSlide] = useState(0);
-  const heroRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
   const slideCount = slides.length;
   const activeSlide = slideCount ? slide % slideCount : 0;
 
@@ -49,7 +49,13 @@ export default function HeroCarousel({
   }
 
   return (
-    <div className="hero" ref={heroRef} data-at-top="" data-slide={activeSlide}>
+    <section
+      className="hero"
+      aria-labelledby="title"
+      ref={heroRef}
+      data-at-top=""
+      data-slide={activeSlide}
+    >
       <div className="hero-picture">
         {slides.map(({ itemId, image, mobileImage }, index) => (
           <picture key={itemId} data-active={index === activeSlide}>
@@ -92,6 +98,6 @@ export default function HeroCarousel({
           </button>
         </div>
       )}
-    </div>
+    </section>
   );
 }

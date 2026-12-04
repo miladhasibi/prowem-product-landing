@@ -35,7 +35,7 @@ export default function ServicesList({
           const previewId = `service-preview-${startIndex + number}`;
 
           return (
-            <div
+            <article
               className="service"
               data-active={isActive}
               key={itemId}
@@ -98,7 +98,7 @@ export default function ServicesList({
                   </div>
                 </div>
               </div>
-            </div>
+            </article>
           );
         },
       )}

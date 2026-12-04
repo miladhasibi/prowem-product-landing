@@ -493,7 +493,7 @@ p {
 }
 
 @media (min-width: 1100px) {
-  #wrapper:has(> .hero[data-at-top]) > #header {
+  #wrapper:has(> main > .hero[data-at-top]) > #header {
     background: transparent;
   }
 }
@@ -560,6 +560,7 @@ p {
 }
 
 .hero-title {
+  margin: 0;
   font-family: "Bebas Neue", "Arial Narrow", Arial, sans-serif;
   font-size: clamp(48px, 5.21vw, 100px);
   font-weight: 400;
@@ -587,7 +588,9 @@ p {
   grid-template-columns: 1.15fr 1.04fr 0.9fr 1.15fr;
   max-width: 600px;
   row-gap: 12px;
-  margin-top: clamp(32px, 3.55vw, 68px);
+  margin: clamp(32px, 3.55vw, 68px) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .hero-feature {
@@ -841,6 +844,9 @@ button.btn-orange {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 @media (min-width: 768px) {
@@ -1066,7 +1072,7 @@ button.btn-orange {
   height: 70%;
 }
 
-.service-heading h2 {
+.service-heading h3 {
   width: min-content;
   max-width: 100%;
   margin: 0;
@@ -1301,7 +1307,7 @@ button.btn-orange {
     padding-inline-end: 46px;
   }
 
-  .service-heading h2 {
+  .service-heading h3 {
     font-size: 24px;
     line-height: 1.2;
   }
@@ -1448,6 +1454,7 @@ button.btn-orange {
   box-sizing: border-box;
   overflow: hidden;
   aspect-ratio: 3 / 2;
+  margin: 0;
   border: 2px solid #596066;
   border-radius: clamp(15px, 1.04vw, 20px);
   background: #11181f;
@@ -1784,15 +1791,16 @@ button.btn-orange {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: 8px;
-  margin-top: auto;
-  padding-bottom: 16px;
+  margin: auto 0 0;
+  padding: 0 0 16px;
   border-bottom: 1px solid #28323a;
   color: #e3e5e6;
   font-size: clamp(10px, 0.68vw, 13px);
+  list-style: none;
   text-align: center;
 }
 
-.event-meta span {
+.event-meta li {
   display: grid;
   justify-items: center;
   gap: 6px;
@@ -2101,7 +2109,7 @@ button.btn-orange {
   width: 53%;
 }
 
-.organized-card h2 {
+.organized-card h3 {
   margin: 0;
   font:
     400 clamp(18px, 1.25vw, 24px) / 1.1 "Bebas Neue",
@@ -2223,6 +2231,7 @@ button.btn-orange {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(10px, 1.04vw, 20px);
+  margin: 0;
   padding-block: clamp(118px, 12.3vw, 236px) clamp(130px, 14vw, 270px);
   padding-inline: calc((100% - var(--stats-width)) / 2);
   font-family: "Bebas Neue", Arial, sans-serif;
@@ -2236,6 +2245,8 @@ button.btn-orange {
   --stat-end-x: 100%;
   position: relative;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   box-sizing: border-box;
   min-height: clamp(176px, 17.45vw, 335px);
@@ -2309,6 +2320,8 @@ button.btn-orange {
 }
 
 .stat-value {
+  order: -1;
+  margin: 0;
   color: var(--stat-accent);
   font-size: clamp(46px, 6vw, 115px);
   line-height: 0.95;
@@ -2534,6 +2547,9 @@ button.btn-orange {
 .faq-list {
   display: grid;
   gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .faq-item {
@@ -2541,6 +2557,10 @@ button.btn-orange {
   border: 1px solid #2c3039;
   border-radius: 20px;
   background: #171e26;
+}
+
+.faq-question {
+  margin: 0;
 }
 
 .faq-q {
@@ -2599,7 +2619,7 @@ button.btn-orange {
     visibility 0s var(--faq-transition);
 }
 
-.faq-q[aria-expanded="true"] + .faq-panel {
+.faq-question:has(> .faq-q[aria-expanded="true"]) + .faq-panel {
   grid-template-rows: 1fr;
   opacity: 1;
   visibility: visible;
@@ -2611,6 +2631,7 @@ button.btn-orange {
 }
 
 .faq-a {
+  margin: 0;
   padding: 0 clamp(18px, 1.667vw, 32px) 20px;
   color: #c8c8c9;
   font-size: clamp(14px, 0.89vw, 17px);
@@ -2662,6 +2683,9 @@ button.btn-orange {
 
 .footer-links {
   display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   justify-items: start;
   font-size: 14px;
   line-height: 22px;
@@ -2673,6 +2697,10 @@ button.btn-orange {
 
 .footer-links a:hover {
   text-decoration: underline;
+}
+
+.footer address {
+  font-style: normal;
 }
 
 .footer-hours {
@@ -2692,9 +2720,8 @@ button.btn-orange {
   line-height: 14px;
 }
 
-.footer-bottom p {
-  margin: 0;
-  color: inherit;
+.footer-bottom small {
+  font-size: inherit;
 }
 
 @media (max-width: 1099px) {
@@ -2822,6 +2849,8 @@ button.btn-orange {
 }
 
 .notice-message {
+  margin: 0;
+  color: inherit;
   font-size: clamp(17px, 3.8vw, 21px);
   font-weight: 600;
   line-height: 1.4;

@@ -6,17 +6,17 @@ export default function Stats({ content }: { content: SectionContent }) {
   if (items.length === 0) return null;
 
   return (
-    <div className="stats">
+    <dl className="stats">
       {items.map(({ itemId, value, label }) => (
         <div className="stat" key={itemId}>
-          <div className="stat-value">
-            <bdi dir="ltr">{value}</bdi>
-          </div>
-          <div className="stat-label">
+          <dt className="stat-label">
             {label.replace(/ (During Beta|Sports Ecosystem)$/, "\n$1")}
-          </div>
+          </dt>
+          <dd className="stat-value">
+            <bdi dir="ltr">{value}</bdi>
+          </dd>
         </div>
       ))}
-    </div>
+    </dl>
   );
 }

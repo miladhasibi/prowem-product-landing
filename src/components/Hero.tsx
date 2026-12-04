@@ -33,20 +33,20 @@ export default function Hero({ content }: { content: SectionContent }) {
   return (
     <HeroCarousel slides={lists.slides}>
       <div className="hero-copy">
-        <div className="hero-title" id="title">
+        <h1 className="hero-title" id="title">
           {renderTitle(fields.title)}
-        </div>
+        </h1>
         <p className="hero-sub hero-sub-desktop">{fields.subtitle}</p>
         <p className="hero-sub hero-sub-mobile">{fields.tagline}</p>
         {lists.features.length > 0 && (
-          <div className="hero-features">
+          <ul className="hero-features">
             {lists.features.map(({ itemId, icon, label }) => (
-              <div className="hero-feature" key={itemId}>
+              <li className="hero-feature" key={itemId}>
                 <SportIcon name={icon} />
                 <span>{label}</span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
         <div className="hero-buttons">
           <a className="hero-primary" href={fields.primaryLink}>

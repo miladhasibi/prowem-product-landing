@@ -29,7 +29,7 @@ export default function Services({ content }: { content: SectionContent }) {
             <span className="service-icon" aria-hidden="true">
               <SportIcon name={icon} />
             </span>
-            <h2>{title}</h2>
+            <h3>{title}</h3>
           </div>
         ),
         preview: (
@@ -51,12 +51,16 @@ export default function Services({ content }: { content: SectionContent }) {
   );
 
   return (
-    <div className="services" id="services">
+    <section
+      className="services"
+      id="services"
+      aria-labelledby="services-title"
+    >
       <div className="services-inner">
-        <h4 className="services-title" id="title">
+        <h2 className="services-title" id="services-title">
           <span>{fields.title1}</span>
           <span>{fields.title2}</span>
-        </h4>
+        </h2>
         <p className="services-intro">{fields.subtitle}</p>
         {_.chunk(items, 4).map((row, index) => (
           <ServicesList
@@ -66,6 +70,6 @@ export default function Services({ content }: { content: SectionContent }) {
           />
         ))}
       </div>
-    </div>
+    </section>
   );
 }

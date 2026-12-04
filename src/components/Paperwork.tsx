@@ -6,8 +6,12 @@ export default function Paperwork({ content }: { content: SectionContent }) {
   const { fields } = content;
 
   return (
-    <div className="paperwork" id="lifecycle">
-      <h1 className="paperwork-title" id="title">
+    <section
+      className="paperwork"
+      id="lifecycle"
+      aria-labelledby="paperwork-title"
+    >
+      <h2 className="paperwork-title" id="paperwork-title">
         <span>{fields.title1}</span>
         <span className="paperwork-title-accent" dir="auto">
           <span className="paperwork-quote" aria-hidden="true">
@@ -18,10 +22,10 @@ export default function Paperwork({ content }: { content: SectionContent }) {
             »
           </span>
         </span>
-      </h1>
+      </h2>
       <p className="paperwork-intro">{fields.subtitle}</p>
       <div className="paperwork-row">
-        <div className="paperwork-item paperwork-item-before">
+        <figure className="paperwork-item paperwork-item-before">
           <Image
             src={fields.beforeImage}
             alt=""
@@ -29,8 +33,8 @@ export default function Paperwork({ content }: { content: SectionContent }) {
             height={961}
             loading="eager"
           />
-          <b className="paperwork-label">{fields.without}</b>
-        </div>
+          <figcaption className="paperwork-label">{fields.without}</figcaption>
+        </figure>
         <svg
           className="paperwork-arrow"
           viewBox="0 0 24 24"
@@ -43,7 +47,7 @@ export default function Paperwork({ content }: { content: SectionContent }) {
         >
           <path d="M3 12h18m-7-7 7 7-7 7" />
         </svg>
-        <div className="paperwork-item paperwork-item-after">
+        <figure className="paperwork-item paperwork-item-after">
           <Image
             src={fields.afterImage}
             alt=""
@@ -51,9 +55,9 @@ export default function Paperwork({ content }: { content: SectionContent }) {
             height={1013}
             loading="eager"
           />
-          <b className="paperwork-label">{fields.with}</b>
-        </div>
+          <figcaption className="paperwork-label">{fields.with}</figcaption>
+        </figure>
       </div>
-    </div>
+    </section>
   );
 }

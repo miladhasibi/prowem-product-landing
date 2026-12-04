@@ -24,32 +24,36 @@ export default function FaqAccordion({
   }
 
   return (
-    <div className="faq-list">
+    <ul className="faq-list">
       {items.map(({ itemId, number, question, answer }) => {
         const isOpen = openQuestion === number;
+        const panelId = `faq-answer-${number}`;
 
         return (
-          <div className="faq-item" key={itemId}>
-            <button
-              type="button"
-              className="faq-q"
-              aria-expanded={isOpen}
-              onClick={() => toggleQuestion(number)}
-            >
-              <span className="faq-number">
-                {String(number).padStart(2, "0")}
-              </span>
-              <span>{question}</span>
-              <span className="faq-sign" />
-            </button>
-            <div className="faq-panel" aria-hidden={!isOpen}>
+          <li className="faq-item" key={itemId}>
+            <h3 className="faq-question">
+              <button
+                type="button"
+                className="faq-q"
+                aria-controls={panelId}
+                aria-expanded={isOpen}
+                onClick={() => toggleQuestion(number)}
+              >
+                <span className="faq-number">
+                  {String(number).padStart(2, "0")}
+                </span>
+                <span>{question}</span>
+                <span className="faq-sign" />
+              </button>
+            </h3>
+            <div className="faq-panel" id={panelId} aria-hidden={!isOpen}>
               <div className="faq-panel-clip">
-                <div className="faq-a">{answer}</div>
+                <p className="faq-a">{answer}</p>
               </div>
             </div>
-          </div>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }

@@ -18,7 +18,7 @@ export default function Notice({
       aria-label={message}
       onClose={onClose}
     >
-      <div className="notice-message">{message}</div>
+      <p className="notice-message">{message}</p>
       <form className="notice-actions" method="dialog">
         <button className="notice-confirm" type="submit">
           OK

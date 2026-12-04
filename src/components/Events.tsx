@@ -82,12 +82,12 @@ export default function Events({
   );
 
   return (
-    <div className="events" id="events">
+    <section className="events" id="events" aria-labelledby="events-title">
       <div className="events-inner">
-        <h5 className="events-title" id="events-title">
+        <h2 className="events-title" id="events-title">
           <span>{fields.title1}</span>
           <span>{fields.title2}</span>
-        </h5>
+        </h2>
         <EventsRail
           kind="filters"
           direction={direction}
@@ -127,6 +127,6 @@ export default function Events({
           </EventsRail>
         )}
       </div>
-    </div>
+    </section>
   );
 }

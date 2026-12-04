@@ -23,6 +23,8 @@ export default function EventsRail({
     watchDrag: (api) => api.scrollSnapList().length > 1,
   });
   const [scrollable, setScrollable] = useState(false);
+  const isFilterRail = kind === "filters";
+  const Group = isFilterRail ? "nav" : "div";
 
   useEffect(() => {
     if (!carousel) return;
@@ -59,13 +61,13 @@ export default function EventsRail({
         }
       }}
     >
-      <div
-        className={kind === "cards" ? "event-list" : "events-tabs"}
-        role="group"
+      <Group
+        className={isFilterRail ? "events-tabs" : "event-list"}
+        role={isFilterRail ? undefined : "group"}
         aria-labelledby="events-title"
       >
         {children}
-      </div>
+      </Group>
     </div>
   );
 }

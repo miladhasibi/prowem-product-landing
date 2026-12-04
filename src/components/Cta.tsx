@@ -8,9 +8,9 @@ export default function Cta({ content }: { content: SectionContent }) {
   const titleLead = "Build, stream";
 
   return (
-    <div className="cta" id="get-started">
-      <h3 className="cta-eyebrow">{fields.eyebrow}</h3>
-      <h1 className="cta-title">
+    <section className="cta" id="get-started" aria-labelledby="cta-title">
+      <p className="cta-eyebrow">{fields.eyebrow}</p>
+      <h2 className="cta-title" id="cta-title">
         {title.startsWith(`${titleLead} `) ? (
           <>
             {titleLead}{" "}
@@ -21,7 +21,7 @@ export default function Cta({ content }: { content: SectionContent }) {
         ) : (
           title
         )}
-      </h1>
+      </h2>
       <p className="cta-text">{fields.text}</p>
       <Link
         href={fields.href}
@@ -30,6 +30,6 @@ export default function Cta({ content }: { content: SectionContent }) {
       >
         {fields.button}
       </Link>
-    </div>
+    </section>
   );
 }

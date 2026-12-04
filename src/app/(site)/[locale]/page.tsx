@@ -26,15 +26,17 @@ export default async function Page(props: any) {
         menu={searchParams.menu}
         content={content.header}
       />
-      <Hero content={content.hero} />
-      <Partners locale={locale} content={content.partners} />
-      <Services content={content.services} />
-      <Paperwork content={content.paperwork} />
-      <Events locale={locale} status={eventStatus} content={content.events} />
-      <Organized content={content.organized} />
-      <Stats content={content.stats} />
-      <Cta content={content.cta} />
-      <Faq content={content.faq} />
+      <main>
+        <Hero content={content.hero} />
+        <Partners locale={locale} content={content.partners} />
+        <Services content={content.services} />
+        <Paperwork content={content.paperwork} />
+        <Events locale={locale} status={eventStatus} content={content.events} />
+        <Organized content={content.organized} />
+        <Stats content={content.stats} />
+        <Cta content={content.cta} />
+        <Faq content={content.faq} />
+      </main>
       <Footer content={content.footer} />
     </div>
   );

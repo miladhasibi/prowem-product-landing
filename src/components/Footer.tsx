@@ -8,7 +8,7 @@ export default function Footer({ content }: { content: SectionContent }) {
   const { fields, lists } = content;
 
   return (
-    <div className="footer">
+    <footer className="footer">
       <FooterEffects />
       <div className="footer-inner">
         <div className="footer-top">
@@ -20,34 +20,36 @@ export default function Footer({ content }: { content: SectionContent }) {
             loading="eager"
             className="footer-logo"
           />
-          <div>
-            <p className="footer-label">{fields.info}</p>
-            <div className="footer-links">
-              {lists.links.map(({ itemId, href, label }) =>
-                href ? (
-                  <a key={itemId} href={href}>
-                    {label}
-                  </a>
-                ) : (
-                  <span key={itemId}>{label}</span>
-                ),
-              )}
-            </div>
-          </div>
-          <div>
-            <p className="footer-label">{fields.contact}</p>
-            <div className="footer-links">
-              {lists.contacts.map(({ itemId, href, label }) => (
-                <a key={itemId} dir="auto" href={href}>
-                  {label}
-                </a>
+          <nav aria-labelledby="footer-info-title">
+            <h2 className="footer-label" id="footer-info-title">
+              {fields.info}
+            </h2>
+            <ul className="footer-links">
+              {lists.links.map(({ itemId, href, label }) => (
+                <li key={itemId}>
+                  {href ? <a href={href}>{label}</a> : <span>{label}</span>}
+                </li>
               ))}
-            </div>
+            </ul>
+          </nav>
+          <div>
+            <h2 className="footer-label">{fields.contact}</h2>
+            <address>
+              <ul className="footer-links">
+                {lists.contacts.map(({ itemId, href, label }) => (
+                  <li key={itemId}>
+                    <a dir="auto" href={href}>
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </address>
           </div>
           <div>
-            <p className="footer-label">{fields.location}</p>
+            <h2 className="footer-label">{fields.location}</h2>
             <div className="footer-links">
-              <span dir="auto">{fields.address}</span>
+              <address dir="auto">{fields.address}</address>
               <span className="footer-hours" dir="auto">
                 {fields.hours}
               </span>
@@ -55,10 +57,10 @@ export default function Footer({ content }: { content: SectionContent }) {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>{fields.copyright}</p>
+          <small>{fields.copyright}</small>
           <span>{fields.privacy}</span>
         </div>
       </div>
-    </div>
+    </footer>
   );
 }
